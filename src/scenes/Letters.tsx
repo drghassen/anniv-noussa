@@ -1,32 +1,16 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, BookOpen, RotateCcw } from "lucide-react";
+import { Engraving, PaperDecor } from "@/components/Manuscript";
 import { Action, Signature, Star } from "@/components/Shared";
 import Voice from "@/components/Voice";
 import type { Memory, SceneProps } from "@/lib/model";
 
 export function Letter({ gift, go, chapter }: { chapter: 0 | 1 } & SceneProps) {
   return (
-    <article className="sheet epistle">
-      <div className="paperSeal" aria-hidden="true">
-        <svg
-          width="66"
-          height="52"
-          viewBox="0 0 66 52"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.25"
-        >
-          <path d="M5 13 L33 1 61 13" className="mailTop" />
-          <path d="M5 13H61V48H5ZM5 48L28 30M61 48L38 30M5 13L33 33 61 13" />
-          <circle cx="33" cy="32" r="7" fill="#994e33" stroke="#ffdf97" />
-          <path
-            d="M33 27L34 31 38 32 34 33 33 37 32 33 28 32 32 31Z"
-            fill="#ffdf97"
-            stroke="none"
-          />
-        </svg>
-      </div>
+    <article className="sheet epistle manuscript">
+      <PaperDecor />
+      <Engraving coast={chapter === 0} />
       <p className="kicker">Lettre {chapter === 0 ? "I" : "II"}</p>
       <h1>{gift.chapters[chapter]}</h1>
       <div className="ornament">

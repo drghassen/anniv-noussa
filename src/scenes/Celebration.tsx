@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Mic, MicOff, RotateCcw, Wind } from "lucide-react";
 import Image from "next/image";
+import { PaperDecor, GoldDust, Laurel } from "@/components/Manuscript";
 import { Action, Modal, Star } from "@/components/Shared";
 import useBreath from "@/components/useBreath";
 import type { SceneProps } from "@/lib/model";
@@ -128,13 +129,15 @@ export function Cake({ gift, go, reduced }: SceneProps) {
       </div>
       {open && (
         <Modal label="Mon vœu pour toi" mode="note" close={() => show(false)}>
-          <div className="ornament">
-            <Star size={26} />
+          <div className="manuscript birthdayInk">
+            <PaperDecor />
+            <Laurel motif="flame" />
+            <h2>Pour toi, {gift.name}.</h2>
+            <p>{gift.wish}</p>
+            <span>{gift.wishSign}</span>
+            <Action onClick={() => go("etoiles")}>Découvrir les étoiles</Action>
+            <GoldDust />
           </div>
-          <h2>Pour toi, {gift.name}.</h2>
-          <p>{gift.wish}</p>
-          <span>{gift.wishSign}</span>
-          <Action onClick={() => go("etoiles")}>Découvrir les étoiles</Action>
         </Modal>
       )}
     </section>
@@ -221,7 +224,15 @@ export function Wishes({ gift, go }: SceneProps) {
       </div>
       <div className="message" aria-live="polite">
         {current ? (
-          <div key={pick}>
+          <div
+            key={pick}
+            className={`manuscript ticket ${pick === special ? "extra" : ""}`}
+            style={
+              { "--origin": (points[pick]?.[0] ?? 61) + "%" } as CSSProperties
+            }
+          >
+            <PaperDecor simple />
+            <Laurel motif="star" />
             <h2>{current[0]}</h2>
             <p>{current[1]}</p>
           </div>

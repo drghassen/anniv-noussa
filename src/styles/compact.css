@@ -3,12 +3,7 @@
   .world:not(.voyage) footer {
     padding-block: clamp(12px, 2.25vh, 22px);
   }
-  .revealPage {
-    padding-block: 33px;
-  }
-  .revealPage p:not(.signature) {
-    margin: 0.82em auto;
-  }
+
   .wishing .constellation {
     margin-top: 15px;
   }
@@ -39,14 +34,7 @@
   .secretBox {
     gap: 12px;
   }
-  .letterWrap {
-    width: 40%;
-    padding-top: 8%;
-  }
-  .slip {
-    font-size: 0.81rem;
-  }
-  .lock .kicker,
+
   .ritual .ornament {
     display: none;
   }
@@ -70,19 +58,7 @@
   .secret footer {
     padding-block: 4px;
   }
-  .revealPage {
-    padding: 20px 24px;
-  }
-  .revealPage p:not(.signature) {
-    font-size: 1.13rem;
-    margin: 15px 0;
-  }
-  .revealPage .action {
-    margin-top: 14px;
-  }
-  .revealPage h1 {
-    margin-top: 6px;
-  }
+
   .dedication h1 {
     font-size: 1.95rem;
   }
@@ -110,13 +86,7 @@
   .constellation {
     height: 28svh;
   }
-  .message {
-    min-height: 120px;
-    margin-top: 0;
-  }
-  .message p {
-    font-size: 1.24rem;
-  }
+
   .echo {
     height: 65px;
   }
@@ -171,14 +141,7 @@
     margin: 0;
     font-size: clamp(1.25rem, 3.5vw, 1.55rem);
   }
-  .letterWrap {
-    grid-area: 2/1;
-    padding-top: 10%;
-    width: min(53%, 38vh);
-  }
-  .slip {
-    font-size: 0.77rem;
-  }
+
   .codeStars {
     grid-area: 1/2;
     padding: 0;

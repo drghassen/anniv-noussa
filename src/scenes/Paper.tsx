@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { GoldDust, Laurel, PaperDecor } from "@/components/Manuscript";
 import { Delete, RotateCcw } from "lucide-react";
 import { Action, Signature, Star } from "@/components/Shared";
 import type { Contents, SceneProps } from "@/lib/model";
@@ -96,17 +98,22 @@ export function Secret({
   return (
     <section className={`secretBox ${status}`}>
       <div className="letterWrap">
-        <div className="envelope">
-          <div className="slip">Pour {gift.recipient}</div>
-          <div className="front" />
-          <div className="flap" />
-          <div className="wax">
-            <Star size={31} />
-          </div>
+        <div className="sealed">
+          <Image
+            src="/art/rouleau.webp"
+            width={1320}
+            height={440}
+            alt="Parchemin fermé par un sceau de cire à l’initiale N"
+            loading="eager"
+            unoptimized
+          />
+          <span className="sealLight" aria-hidden="true" />
         </div>
+        <span className="address">Pour {gift.recipient}</span>
+        {status === "success" && <GoldDust />}
       </div>
       <div className="lock">
-        <p className="kicker center">Pour {gift.name}</p>
+        <p className="kicker">Pour {gift.recipient}</p>
         <h1>
           Quatre petits chiffres
           <br />
@@ -185,16 +192,18 @@ export function Secret({
 
 export function Reveal({ gift, go }: SceneProps) {
   return (
-    <section className="revealPage sheet">
-      <div className="ornament">
-        <Star />
+    <section className="revealPage sheet manuscript">
+      <PaperDecor />
+      <div className="dedicationInk">
+        <Laurel motif="moon" />
+        <h1>{gift.name},</h1>
+        {gift.intro.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+        <Signature gift={gift} />
+        <Action onClick={() => go("album")}>Découvrir nos souvenirs</Action>
       </div>
-      <h1>{gift.name},</h1>
-      {gift.intro.map((line) => (
-        <p key={line}>{line}</p>
-      ))}
-      <Signature gift={gift} />
-      <Action onClick={() => go("album")}>Découvrir nos souvenirs</Action>
+      <GoldDust />
     </section>
   );
 }

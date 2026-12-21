@@ -1,0 +1,730 @@
+/* A tied roll travels with the letter. The spark over the wax follows the keypad. */
+.letterWrap {
+  width: min(88%, 39svh, 390px);
+  position: relative;
+  isolation: isolate;
+}
+.sealed {
+  position: relative;
+  transform: rotate(-9deg);
+  animation: deliver 0.84s var(--ease);
+  filter: drop-shadow(0 20px 16px #00091f85);
+}
+.sealed img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.letterWrap:before {
+  content: "";
+  position: absolute;
+  inset: -26% 2%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #efb05155, transparent 66%);
+  opacity: 0.66;
+  transition: opacity 0.4s;
+}
+.sealLight {
+  position: absolute;
+  top: 49%;
+  left: 51%;
+  width: 20%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 24px 10px #ffcd63,
+    inset 0 0 22px #ffe39c;
+  opacity: 0;
+  transition: opacity 0.24s;
+}
+.secretBox:has(.lit) .sealLight {
+  opacity: 0.19;
+}
+.secretBox:has(.lit:nth-child(2)) .sealLight {
+  opacity: 0.32;
+}
+.secretBox:has(.lit:nth-child(3)) .sealLight {
+  opacity: 0.55;
+}
+.secretBox.success .sealLight {
+  opacity: 1;
+  background: #fff5be;
+  transform: scale(2);
+  transition: all 0.68s;
+}
+.success .sealed {
+  animation: unseal 0.8s var(--ease) both;
+}
+.address {
+  display: none;
+  font: 600 clamp(1.2rem, 3vw, 2.3rem) / 1.4 var(--pen);
+  color: var(--ivory);
+}
+@keyframes unseal {
+  0% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(0) scale(1.04);
+  }
+  100% {
+    transform: translateY(-10%) scale(0.85);
+    opacity: 0;
+  }
+}
+@keyframes deliver {
+  from {
+    opacity: 0;
+    transform: translate(-4%, -18%) rotate(-15deg) scale(0.83);
+  }
+}
+@media (min-width: 800px), (orientation: landscape) and (min-width: 530px) {
+  .letterWrap {
+    width: 96%;
+    grid-area: 1/1;
+  }
+  .address {
+    display: block;
+    margin-top: 7%;
+    animation: inkName 0.85s var(--ease);
+  }
+  .lock .kicker {
+    display: none;
+  }
+  .lock {
+    grid-column: 2;
+  }
+}
+
+@media (max-height: 640px) and (orientation: portrait) {
+  .letterWrap {
+    width: min(76%, 34svh);
+  }
+  .lock .kicker {
+    margin-bottom: 6px;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  .letterWrap {
+    grid-area: 2/1;
+    width: min(84%, 64vh);
+  }
+  .address {
+    font-size: 1.12rem;
+    margin-top: 4px;
+  }
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  .secretBox {
+    gap: clamp(12px, 3.8svh, 36px);
+  }
+}
+
+/* A single nine-slice image keeps its curls and deckled edges, even on long letters. */
+.world:is(.revelation, .amitie, .distance) .scene {
+  padding: 8px clamp(3px, 1.6vw, 26px);
+}
+.manuscript {
+  --paperInk: #412414;
+  --gilt: #905520;
+  --ceramic: #135468;
+  --roll: clamp(53px, 10vw, 96px);
+  --edge: clamp(38px, 9vw, 84px);
+  --border-x: calc(var(--edge) * 0.65);
+  --corner: clamp(44px, 10vw, 95px);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--paperInk);
+  padding: calc(var(--roll) + 16px) calc(var(--edge) + 4px);
+}
+.paperStock,
+.borderFrame {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.paperStock {
+  inset: 0;
+  background: linear-gradient(#fff2d4, #fff2d4) center /
+    calc(100% - var(--edge) * 1.16) calc(100% - var(--roll) * 1.6) no-repeat;
+  border-image: url(/art/parchemin.webp) 16% 14% fill / var(--roll) var(--edge)
+    stretch;
+  filter: drop-shadow(0 16px 22px #01081882);
+}
+
+.borderFrame {
+  inset: calc(var(--roll) * 0.96) var(--border-x);
+  border: 1px solid #a264263c;
+  color: var(--gilt);
+  opacity: 0.9;
+  background:
+    linear-gradient(90deg, transparent 30%, #ac6d24, transparent 70%) top
+      center / 85% 1px no-repeat,
+    linear-gradient(90deg, transparent 30%, #ac6d24, transparent 70%) bottom
+      center / 85% 1px no-repeat;
+}
+.borderFrame svg {
+  width: var(--corner);
+  position: absolute;
+}
+.borderFrame svg:nth-child(1) {
+  top: -1px;
+  left: -1px;
+}
+.borderFrame svg:nth-child(2) {
+  top: -1px;
+  right: -1px;
+  transform: scaleX(-1);
+}
+.borderFrame svg:nth-child(3) {
+  bottom: -1px;
+  right: -1px;
+  transform: scale(-1);
+}
+.borderFrame svg:nth-child(4) {
+  bottom: -1px;
+  left: -1px;
+  transform: scaleY(-1);
+}
+.faience {
+  color: var(--ceramic);
+}
+.laurel {
+  display: block;
+  width: clamp(110px, 21vw, 173px);
+  margin: auto;
+  color: var(--gilt);
+}
+.manuscript .ornament,
+.manuscript .kicker,
+.manuscript em,
+.manuscript .signature {
+  color: #873d1e;
+}
+.manuscript .action {
+  margin: clamp(17px, 2.8vh, 26px) auto 0;
+  min-height: 46px;
+  font-size: clamp(0.8rem, 1.04vw, 0.94rem);
+  gap: 14px;
+  padding: 13px 24px;
+  color: #fff2d8;
+  background: linear-gradient(120deg, #15374a, #0b2236);
+  box-shadow:
+    inset 0 0 0 3px #112736,
+    inset 0 0 0 4px #e5bb748c,
+    0 5px 12px #5b290e30;
+}
+.manuscript :focus-visible {
+  outline-color: #603219;
+}
+.manuscript .signature {
+  animation: inkName 1s var(--ease);
+  font-size: clamp(1.85rem, 2.9vw, 2.6rem);
+}
+.manuscript .signed {
+  max-width: 65%;
+}
+.manuscript ::selection {
+  color: #fff8df;
+  background: #744119;
+}
+@keyframes inkName {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.revealPage {
+  max-width: 728px;
+  --roll: clamp(55px, 9.5vw, 86px);
+}
+.revealPage h1 {
+  margin: 6px 0 0;
+  color: #652c18;
+  font-weight: 550;
+  font-style: italic;
+  font-size: clamp(3.15rem, 5vw, 4.6rem);
+}
+.revealPage p:not(.signature) {
+  margin: clamp(15px, 2.05vh, 21px) auto;
+  font: 560 clamp(1.27rem, 1.93vw, 1.74rem) / 1.34 var(--serif);
+  text-wrap: balance;
+  max-width: 33ch;
+}
+.revealPage p:nth-last-of-type(2) {
+  font-style: italic;
+  color: #7f3b19;
+  font-weight: 650;
+}
+.revealPage .paperStock {
+  animation: unroll 0.96s var(--ease);
+}
+.revealPage .dedicationInk,
+.revealPage .borderFrame {
+  animation: unveil 0.96s var(--ease);
+}
+.revealPage:focus-within * {
+  animation-duration: 0s;
+}
+@keyframes unroll {
+  from {
+    inset-block: calc(50% - var(--roll));
+  }
+  to {
+    inset-block: 0;
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(50% 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+.goldDust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: clip;
+}
+.goldDust i {
+  position: absolute;
+  color: #ffdd77;
+  filter: drop-shadow(0 0 4px #ea9a11);
+  opacity: 0;
+  animation: liftDust 1.25s var(--ease) both;
+}
+@keyframes liftDust {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.8);
+  }
+  23% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-62px) rotate(112deg) scale(0.2);
+  }
+}
+.letterWrap .goldDust {
+  inset: -20% 0;
+}
+.letterWrap .goldDust i {
+  animation-duration: 0.55s;
+}
+@media (max-height: 800px) and (min-width: 800px) {
+  .revealPage {
+    --roll: 74px;
+    padding-block: 85px;
+  }
+  .revealPage h1 {
+    font-size: 3.7rem;
+  }
+  .revealPage p:not(.signature) {
+    font-size: 1.5rem;
+    margin-block: 13px;
+  }
+}
+@media (max-width: 480px) {
+  .manuscript .action {
+    padding: 12px 18px;
+    gap: 9px;
+  }
+  .manuscript .action svg {
+    width: 17px;
+  }
+}
+@media (max-height: 640px) and (orientation: portrait) {
+  .revealPage {
+    --roll: 43px;
+    padding-block: 51px;
+  }
+  .revealPage h1 {
+    font-size: 2.4rem;
+  }
+  .revealPage .laurel {
+    width: 92px;
+  }
+  .revealPage p:not(.signature) {
+    font-size: 1.16rem;
+    line-height: 1.27;
+    margin: 10px auto;
+  }
+  .revealPage .signature {
+    font-size: 1.6rem;
+  }
+  .revealPage .action {
+    margin-top: 10px;
+  }
+}
+
+/* Two engraved frontispieces. */
+.epistle {
+  max-width: 885px;
+  padding-inline: calc(var(--edge) + clamp(2px, 2.5vw, 38px));
+  padding-block: calc(var(--roll) + 20px) calc(var(--roll) + 34px);
+}
+.epistle .kicker {
+  margin: 16px auto 7px;
+  letter-spacing: 0.3em;
+  font-size: 0.72rem;
+}
+.epistle h1 {
+  color: #512615;
+  font: 550 clamp(2.25rem, 4.7vw, 4.2rem) / 1.05 var(--serif);
+  margin: 6px auto 14px;
+}
+.epistle .ornament {
+  color: var(--gilt);
+}
+.engraving {
+  width: clamp(147px, 24vw, 235px);
+  color: #7f441c;
+  overflow: visible;
+}
+.engraving .glint {
+  color: #af661d;
+}
+.ribat .engravedLines {
+  animation: etch 0.96s var(--ease);
+}
+@keyframes etch {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sail .engravedLines {
+  animation: landfall 1.08s var(--ease);
+}
+@keyframes landfall {
+  from {
+    opacity: 0;
+    transform: translateX(-22px) translateY(2px);
+  }
+  48% {
+    transform: translateY(-3px);
+  }
+}
+.amitie .epistle {
+  animation: openBook 0.72s var(--ease);
+  transform-origin: 50% 0;
+}
+@keyframes openBook {
+  from {
+    opacity: 0.15;
+    transform: perspective(1400px) rotateX(-7deg) translateY(12px);
+  }
+}
+.distance .epistle {
+  --gilt: #36616b;
+  --ceramic: #935323;
+  animation: bloom 0.75s var(--ease);
+}
+.distance :is(.engraving, .epistle .kicker, .epistle h1, .prose em) {
+  color: #144457;
+}
+.prose {
+  text-align: left;
+  margin: clamp(20px, 3.4vw, 32px) auto;
+  hyphens: auto;
+}
+.prose p {
+  margin-block: 1em;
+  text-wrap: pretty;
+  font: 560 clamp(1.23rem, 1.78vw, 1.57rem) / 1.5 var(--serif);
+}
+.prose p:first-child,
+.prose em {
+  font-style: italic;
+  font-weight: 660;
+}
+.prose p:last-child {
+  text-align: center;
+  font-style: italic;
+  color: #7d3419;
+  font-weight: 650;
+  font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+}
+.epistle .link {
+  color: var(--paperInk);
+  margin-top: 12px;
+  text-decoration-color: #85502a7a;
+}
+@media (max-width: 500px) {
+  .epistle {
+    padding-inline: calc(var(--edge) + 2px);
+    padding-bottom: calc(var(--roll) + 25px);
+  }
+  .epistle .kicker {
+    margin-top: 10px;
+  }
+  .epistle h1 {
+    font-size: clamp(1.98rem, 8.8vw, 2.5rem);
+  }
+  .epistle .link {
+    font-size: 0.8rem;
+  }
+}
+
+/* Candlelight and the star tickets */
+.note {
+  width: min(98vw, 650px);
+  max-width: 98vw;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+  scrollbar-width: thin;
+}
+.note::backdrop {
+  background:
+    radial-gradient(ellipse at 50% 45%, #ce753353, transparent 68%), #020b21dc;
+}
+.note .inside {
+  padding: 0;
+}
+.note .close {
+  color: var(--ivory);
+  background: #71261e;
+  border: 1px solid #fed592;
+  box-shadow:
+    inset 0 0 0 3px #822f20,
+    inset 0 0 0 4px #d4a052,
+    0 3px 8px #54311470;
+  top: 10px;
+  right: 5%;
+}
+.note .close:focus-visible {
+  outline-color: var(--gold);
+  outline-offset: 2px;
+}
+.birthdayInk {
+  --roll: clamp(54px, 10vw, 82px);
+  --corner: clamp(41px, 8vw, 79px);
+  --ceramic: #9f431b;
+  animation: candlelight 0.68s var(--ease);
+  padding-block: calc(var(--roll) + 12px) calc(var(--roll) + 25px);
+}
+.birthdayInk .paperStock {
+  filter: none;
+}
+@keyframes candlelight {
+  from {
+    opacity: 0.6;
+    transform: translateY(14px) scale(0.92);
+    filter: brightness(1.5);
+  }
+}
+.birthdayInk h2 {
+  font-size: clamp(2.25rem, 4vw, 3.6rem);
+  margin-top: 10px;
+}
+.birthdayInk p {
+  font: 560 clamp(1.26rem, 2.1vw, 1.62rem) / 1.38 var(--serif);
+  margin: 18px auto;
+  text-wrap: pretty;
+}
+.birthdayInk > span {
+  font: 600 clamp(1.35rem, 2vw, 1.68rem) / 1.3 var(--pen);
+  color: #7b391b;
+  text-wrap: balance;
+}
+@media (max-height: 650px) {
+  .birthdayInk {
+    --roll: 47px;
+    padding-block: 60px;
+  }
+  .birthdayInk .laurel {
+    width: 92px;
+  }
+  .birthdayInk p {
+    font-size: 1.16rem;
+    margin: 12px auto;
+  }
+  .birthdayInk h2 {
+    font-size: 2rem;
+  }
+}
+.wishing .constellation {
+  height: clamp(165px, 28svh, 370px);
+}
+.message {
+  max-width: 665px;
+  min-height: clamp(190px, 27svh, 250px);
+  position: relative;
+  margin: -8px auto 13px;
+  display: grid;
+  place-items: center;
+}
+.message > div:not(.ticket) {
+  animation: bloom 0.55s var(--ease);
+}
+.message > div:not(.ticket) p {
+  font: 500 clamp(1.35rem, 2vw, 1.8rem) / 1.34 var(--serif);
+  text-wrap: balance;
+  margin-top: 10px;
+}
+.ticket {
+  --roll: clamp(30px, 5vw, 48px);
+  --edge: clamp(27px, 6vw, 54px);
+  padding-block: calc(var(--roll) + 6px) calc(var(--roll) + 14px);
+  animation: fromStar 0.54s var(--ease);
+  transform-origin: var(--origin) top;
+}
+.ticket .laurel {
+  width: 82px;
+}
+.ticket .borderFrame {
+  border-color: #93521f55;
+}
+.ticket h2 {
+  color: var(--ceramic);
+  font: italic 630 clamp(1.83rem, 2.7vw, 2.47rem) / 1.11 var(--serif);
+  margin-block: 3px 5px;
+}
+.ticket p {
+  font: 560 clamp(1.15rem, 1.7vw, 1.45rem) / 1.25 var(--serif);
+  text-wrap: balance;
+}
+.ticket.extra {
+  --ceramic: #973d1e;
+}
+.ticket.extra p {
+  font-weight: 700;
+}
+@keyframes fromStar {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.64) rotate(-3deg);
+  }
+}
+@media (max-width: 480px) {
+  .etoiles .scene {
+    padding-inline: 10px;
+  }
+  .wishing .constellation {
+    width: 95%;
+    margin-inline: auto;
+  }
+  .message {
+    min-height: 232px;
+  }
+  .wishing .kicker {
+    margin-top: 0;
+  }
+}
+@media (max-height: 660px) {
+  .wishing .constellation {
+    height: 148px;
+  }
+  .message {
+    min-height: 185px;
+    margin-bottom: 8px;
+  }
+  .ticket .laurel {
+    display: none;
+  }
+  .ticket {
+    padding-block: 34px 40px;
+    --roll: 29px;
+  }
+}
+
+@media (max-height: 440px) and (orientation: landscape) {
+  .birthdayInk {
+    --roll: 32px;
+    --edge: 38px;
+    --corner: 42px;
+    padding-block: 42px;
+  }
+  .birthdayInk .laurel,
+  .wishing .kicker {
+    display: none;
+  }
+  .birthdayInk h2 {
+    font-size: 1.78rem;
+    margin: 0;
+  }
+  .birthdayInk p {
+    font-size: 1.1rem;
+    line-height: 1.21;
+    margin: 8px auto;
+    max-width: 60ch;
+  }
+  .birthdayInk > span {
+    font-size: 1.2rem;
+  }
+  .birthdayInk .action {
+    margin-top: 9px;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+  .note .close {
+    top: 6px;
+  }
+  .wishing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: 6px 14px;
+  }
+  .wishing .constellation {
+    height: clamp(146px, 44svh, 180px);
+    margin: 0;
+    grid-area: 2/1/4/2;
+  }
+  .wishing h1 {
+    font-size: clamp(1.72rem, 5.4vw, 2.35rem);
+    margin: 0;
+    grid-area: 1/1;
+  }
+  .wishing .celestial svg {
+    max-width: 32px;
+  }
+  .wishing .celestial[aria-pressed="true"]:before {
+    transform: scale(1.9);
+  }
+  .wishing .message {
+    width: 100%;
+    min-height: 150px;
+    margin: 0;
+    grid-area: 1/2/3/3;
+  }
+  .wishing .ticket {
+    --roll: 23px;
+    --edge: 20px;
+    padding: 27px 22px 31px;
+  }
+  .ticket h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+  }
+  .ticket p {
+    font-size: 1.08rem;
+    line-height: 1.19;
+  }
+  .wishing .action {
+    grid-area: 3/2;
+    min-height: 44px;
+    padding: 10px 20px;
+    font-size: 0.84rem;
+  }
+  .etoiles .scene {
+    padding-inline: 14px;
+  }
+  .wishing .message > div:not(.ticket) p {
+    font-size: 1.22rem;
+  }
+}

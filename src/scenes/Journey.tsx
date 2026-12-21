@@ -182,21 +182,14 @@ export default function Journey({ gift, go, reduced }: SceneProps) {
             </g>
             <g className="delivery" transform="translate(85 108)">
               <circle r="80" fill="url(#aureole)" />
-              <rect
-                x="-48"
-                y="-31"
-                width="96"
-                height="62"
-                rx="3"
-                fill="#ffedcb"
+              <image
+                href="/art/rouleau.webp"
+                x="-74"
+                y="-27"
+                width="148"
+                height="54"
+                transform="rotate(-9)"
               />
-              <path
-                d="M-47 30L0-3 47 30 M-47-30L0 6 47-30"
-                stroke="#c79858"
-                fill="#fff9ec"
-                strokeWidth="1.4"
-              />
-              <circle r="10" cy="4" fill="#963f39" />
             </g>
           </g>
         </svg>

@@ -34,3 +34,5 @@ Thumbs.db
 !/public/art/monastir.webp
 *.ogg
 !/public/art/gateau.webp
+!/public/art/rouleau.webp
+!/public/art/parchemin.webp

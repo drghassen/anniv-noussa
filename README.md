@@ -1,6 +1,6 @@
 # Project Nouss
 
-Un cadeau d’anniversaire en neuf chapitres. Un avion de papier quitte Monastir, se transforme en lettre, puis ouvre un album, une fête, un ciel de vœux et deux lettres personnelles. Le voyage se termine sur la Méditerranée.
+Un cadeau d’anniversaire en neuf chapitres. Un avion de papier quitte Monastir et dépose un parchemin scellé. Il ouvre le chemin vers un album, une fête, un ciel de vœux et deux lettres personnelles. Le voyage se termine sur la Méditerranée.
 
 ## Démarrer en local
 
@@ -22,7 +22,7 @@ Ouvrir [la première scène](http://127.0.0.1:3210/). Le serveur écoute uniquem
 | Chapitre | Aperçu local | Interaction |
 | --- | --- | --- |
 | 1 | [Voyage](http://127.0.0.1:3210/?scene=voyage) | Démarrer, passer ou rejouer le vol |
-| 2 | [Enveloppe](http://127.0.0.1:3210/?scene=secret) | Saisir le code, effacer, afficher l’indice |
+| 2 | [Parchemin scellé](http://127.0.0.1:3210/?scene=secret) | Saisir le code, effacer, afficher l’indice |
 | 3 | [Révélation](http://127.0.0.1:3210/?scene=revelation) | Lire la dédicace |
 | 4 | [Album](http://127.0.0.1:3210/?scene=album) | Balayer, utiliser les flèches, ouvrir la grille, zoomer, lancer le diaporama |
 | 5 | [Gâteau](http://127.0.0.1:3210/?scene=gateau) | Toucher le gâteau ou autoriser le micro et souffler |
@@ -71,6 +71,12 @@ Déposer la voix et la musique dans `private/media/`, par exemple `message.m4a` 
 
 Le micro est ouvert à la demande. Web Audio mesure le niveau sonore local pendant 15 secondes au maximum. Un bruit soutenu peut aussi déclencher l’extinction. Les pistes sont arrêtées dès la détection, l’annulation, le changement de scène ou la mise en arrière-plan. Aucun enregistrement ni envoi du signal. Pour le jeu sans micro, toucher le gâteau ou activer le bouton.
 
+### Collection de parchemins
+
+Le sceau de cire porte l’initiale N dans `public/art/rouleau.webp`. La feuille ouverte, `public/art/parchemin.webp`, est découpée par CSS en neuf zones. Les enroulements restent de taille stable et le corps de la lettre suit la hauteur des paragraphes. La dédicace, le vœu et les petits billets utilisent ce même papier. Les ornements, le Ribat et le voilier sont dessinés en SVG dans `src/components/Manuscript.tsx`. Les mouvements sont définis dans `src/styles/manuscript.css`.
+
+Conserver les messages dans les champs de `private/gift.json`. Les modifications du texte n’exigent aucune intervention sur les images. Le message final reste directement sur la mer et le ciel.
+
 ## Confidentialité
 
 - Le serveur de développement accepte les aperçus directs et les médias locaux. Le garder sur `127.0.0.1`. Ne jamais partager un tunnel vers ce serveur.
@@ -96,8 +102,8 @@ Pour vérifier le build en local, ouvrir [la version de production](http://127.0
 
 - `src/app` contient le point d’entrée Next.js et les routes de lecture.
 - `src/components` regroupe la navigation, les dialogues, les contrôles sonores et le micro.
-- `src/scenes` contient le vol, l’enveloppe, la révélation, l’album, le gâteau, les étoiles, les lettres et le final.
+- `src/scenes` contient le vol, le parchemin scellé, la révélation, l’album, le gâteau, les étoiles, les lettres et le final.
 - `src/lib` rassemble les types, le chargement local, les sessions temporaires et le générateur de démonstration.
 - `src/styles` définit la palette, les échelles de taille, la typographie, les animations et les ajustements des écrans courts.
-- `public/art` contient les illustrations originales du Ribat et du gâteau ainsi que les lumières en SVG. Conserver le ratio et les points de repère si ces images changent.
+- `public/art` contient les illustrations originales du Ribat, du gâteau et des deux parchemins ainsi que les lumières en SVG. Conserver le ratio et les points de repère si ces images changent.
 - `tests` regroupe les scénarios de navigation, de géométrie du vol, de galerie, de micro simulé et d’affichage responsive.
