@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 836 470.5">
+ <defs>
+  <radialGradient id="halo">
+   <stop stop-color="#fffbea"/><stop offset=".16" stop-color="#ffe5a4" stop-opacity=".92"/>
+   <stop offset=".45" stop-color="#ffaf41" stop-opacity=".45"/><stop offset="1" stop-color="#ffaa36" stop-opacity="0"/>
+  </radialGradient>
+  <circle id="lamp" r="9" fill="url(#halo)"/>
+ </defs>
+ <g>
+  <use href="#lamp" x="560" y="352"/><use href="#lamp" x="534" y="349"/>
+  <use href="#lamp" x="492" y="353"/><use href="#lamp" x="602" y="347"/>
+  <use href="#lamp" x="628" y="346"/><use href="#lamp" x="695" y="351"/>
+  <use href="#lamp" x="716" y="352"/><use href="#lamp" x="768" y="350"/>
+  <use href="#lamp" x="823" y="348"/><use href="#lamp" x="643" y="280"/>
+  <use href="#lamp" x="417" y="405"/>
+ </g>
+ <g opacity=".5" fill="url(#halo)">
+  <ellipse cx="636" cy="389" rx="9" ry="24"/>
+  <ellipse cx="699" cy="380" rx="5" ry="14"/>
+  <ellipse cx="769" cy="390" rx="5" ry="19"/>
+ </g>
+</svg>

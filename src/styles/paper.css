@@ -1,0 +1,322 @@
+.secretBox {
+  width: min(100%, 1190px);
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  gap: 30px;
+}
+.letterWrap {
+  width: min(53%, 27vh);
+  padding-top: 9%;
+  filter: drop-shadow(0 22px 32px #02102ca3);
+  perspective: 900px;
+}
+.envelope {
+  width: 100%;
+  aspect-ratio: 1.62;
+  position: relative;
+  background: linear-gradient(#95522f, #dca471);
+  transform: rotate(-8deg);
+  border-radius: 4px;
+  box-shadow: 0 0 90px #ffdc7f33;
+  isolation: isolate;
+}
+.slip,
+.front,
+.flap,
+.wax {
+  position: absolute;
+}
+.slip {
+  inset: -26% 5% 22%;
+  padding: 3% 2%;
+  font: 600 clamp(1rem, 4vw, 2.3rem) var(--pen);
+  color: #79422b;
+  background: linear-gradient(105deg, #fae7c5, #fffbeb);
+  transition: transform 0.65s 0.12s;
+  box-shadow:
+    inset 0 0 0 4px #fff4dc,
+    inset 0 0 0 5px #d7b17c;
+}
+.front,
+.flap {
+  inset: 0;
+  border-radius: 4px;
+}
+.front {
+  background: linear-gradient(
+    28deg,
+    #eac591,
+    #fff5dd 48%,
+    #e0bc8c 54%,
+    #fff5dc
+  );
+  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+}
+.front:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, #d4a16a, #fff1d1 53%, #eed1a2);
+  clip-path: polygon(0 100%, 50% 40%, 100% 100%);
+}
+.flap {
+  background: linear-gradient(177deg, #fff7df, #edc998 58%, #987147);
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  transform-origin: top;
+  transition:
+    transform 0.58s var(--ease),
+    opacity 0.45s;
+}
+.wax {
+  display: grid;
+  place-items: center;
+  width: 19%;
+  aspect-ratio: 1;
+  left: 40.5%;
+  top: 39%;
+  color: #ffda86;
+  background: radial-gradient(ellipse at 34% 12%, #d86a45, #862c28 76%);
+  border-radius: 50% 46% 54% 45%;
+  box-shadow:
+    0 5px 6px #6839287a,
+    inset 1px 2px 2px #ffad69,
+    inset -1px -3px 3px #571618;
+  transition:
+    opacity 0.3s,
+    transform 0.5s;
+}
+.wax svg {
+  width: 58%;
+  height: auto;
+}
+.wax:before,
+.wax:after {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  border: 1px solid #f29d5b;
+  box-shadow: 0 1px 2px #7d1818;
+}
+.wax:after {
+  inset: 15%;
+  border-style: dotted;
+}
+.success .slip {
+  transform: translateY(-62%);
+}
+.success .flap {
+  transform: rotateX(175deg);
+  opacity: 0;
+}
+.success .wax {
+  transform: scale(1.5);
+  opacity: 0;
+}
+.lock h1 {
+  margin-top: 10px;
+  font-size: clamp(2.05rem, 5vw, 4.6rem);
+}
+.codeStars {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  color: #ffffff57;
+  padding: 18px 0;
+}
+.codeStars .lit {
+  color: var(--gold);
+  filter: drop-shadow(0 0 8px #ffc043);
+}
+.pad {
+  display: grid;
+  margin: auto;
+  width: min(100%, 256px);
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  gap: 6px;
+}
+.pad button {
+  display: grid;
+  place-items: center;
+  font: 600 1.6rem var(--serif);
+  width: clamp(46px, 6.6vh, 62px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0b193044;
+  border: 1px solid #ffe6bb3d;
+}
+.pad button {
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.pad button:nth-child(10),
+.pad button:last-child {
+  border: none;
+  background: none;
+  color: var(--gold);
+}
+
+.pad button:active {
+  background: #efbd6955;
+}
+@media (hover: hover) {
+  .pad button:hover {
+    color: var(--gold);
+    background: #ffffff16;
+  }
+}
+.feedback {
+  font-size: 0.86rem;
+  min-height: 58px;
+  padding: 9px 0;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  max-width: 320px;
+  margin: auto;
+}
+.sheet {
+  background:
+    radial-gradient(ellipse at 17% 5%, #fffcf3, transparent 74%),
+    repeating-linear-gradient(112deg, #fffdf317 0 1px, #c5843206 1px 3px),
+    #fff0d5;
+  color: var(--ink);
+  box-shadow:
+    var(--lift),
+    inset 0 0 0 8px #fff5e2,
+    inset 0 0 0 9px #b77e3e66;
+  border-radius: 4px;
+  padding: clamp(2.1rem, 5vw, 4.5rem) clamp(1.55rem, 6vw, 5rem);
+  width: min(100%, 770px);
+  overflow-wrap: anywhere;
+  animation: unfold 0.85s var(--ease);
+}
+.sheet .ornament,
+.sheet .kicker,
+.sheet em {
+  color: #99592c;
+}
+.sheet .action,
+.note .action {
+  margin: 26px auto 0;
+  background: var(--ink);
+  color: var(--ivory);
+}
+.sheet :focus-visible,
+.note :focus-visible {
+  outline-color: var(--sea);
+}
+.sheet p:not(.signature, .kicker) {
+  margin-block: 1em;
+  font: 550 clamp(1.25rem, 2vw, 1.68rem) / 1.42 var(--serif);
+  text-wrap: pretty;
+}
+.revealPage {
+  text-align: center;
+  max-width: 664px;
+}
+.revealPage h1 {
+  margin-top: 16px;
+  font-style: italic;
+}
+.sheet .signature {
+  animation: sign 1.2s var(--ease);
+}
+@keyframes sign {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes unfold {
+  from {
+    transform: translateY(35px) rotate(-3deg);
+    opacity: 0.45;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (min-width: 800px), (orientation: landscape) and (min-width: 530px) {
+  .secretBox {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4%;
+  }
+  .letterWrap {
+    width: 84%;
+  }
+  .slip {
+    font-size: clamp(1rem, 2.7vw, 2.25rem);
+  }
+}
+@media (max-height: 740px) {
+  .secretBox {
+    gap: 17px;
+  }
+  .letterWrap {
+    width: min(45%, 25vh);
+  }
+  .codeStars {
+    padding: 10px 0;
+  }
+  .pad {
+    gap: 4px;
+  }
+  .feedback {
+    min-height: 44px;
+    padding: 0;
+  }
+  .lock h1 {
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+  }
+}
+@media (orientation: landscape) and (max-height: 740px) {
+  .letterWrap {
+    width: 77%;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  .secretBox {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .secret .scene {
+    padding-block: 4px;
+  }
+  .lock .kicker {
+    display: none;
+  }
+  .lock h1 {
+    font-size: 1.7rem;
+  }
+  .codeStars {
+    padding: 4px;
+  }
+  .pad {
+    width: 185px;
+  }
+  .secret .topbar {
+    padding-block: 6px;
+  }
+  .secret footer {
+    padding: 5px;
+  }
+}
+@media (max-width: 400px) {
+  .sheet .action {
+    font-size: 0.79rem;
+    padding: 13px 14px;
+  }
+}
+@media (min-width: 800px) {
+  .revealPage {
+    padding-block: clamp(32px, 5vh, 64px);
+  }
+}

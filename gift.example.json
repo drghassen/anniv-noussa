@@ -1,0 +1,55 @@
+{
+  "recipient": "Mon amie",
+  "name": "mon amie",
+  "sender": "Ton ami",
+  "from": "Monastir",
+  "to": "France",
+  "motto": "Une année pour tes rêves",
+  "hint": "Demande un indice à ton ami.",
+  "intro": [
+    "J’ai essayé de choisir mon souvenir préféré avec toi.",
+    "Finalement, j’ai compris que je ne pouvais pas en choisir un seul.",
+    "Alors, j’ai préparé tout ça pour toi."
+  ],
+  "wish": "Que tes rêves prennent leur envol.",
+  "wishSign": "Avec toute mon amitié",
+  "wishes": [
+    [
+      "Réussite",
+      "Que tu sois aussi fière de ton chemin que je le suis de toi."
+    ],
+    [
+      "Sérénité",
+      "Je te souhaite des matins où tu n’as rien à prouver et tout le temps de respirer."
+    ],
+    [
+      "Aventures",
+      "Que cette année te mène vers des endroits que tu auras hâte de me raconter."
+    ],
+    [
+      "Retrouvailles",
+      "À nos prochaines retrouvailles, et au fou rire qui arrivera avant la fin de la première phrase."
+    ],
+    ["Santé", "Nchallah, de la santé pour toi et pour tous ceux que tu aimes."],
+    [
+      "Rêves",
+      "Que les rêves que tu portes aujourd’hui en France deviennent bientôt ta vie de tous les jours."
+    ]
+  ],
+  "chapters": ["Notre amitié", "D’une rive à l’autre"],
+  "letters": [
+    ["À notre amitié.", "Merci pour tous ces fous rires."],
+    ["D’une rive à l’autre.", "La distance ne change rien à notre amitié."]
+  ],
+  "closing": [
+    "Il y a encore tellement de souvenirs qu’on n’a pas créés.",
+    "Et j’ai hâte de les vivre avec toi."
+  ],
+  "greeting": "Kol 3am w enti bkhir.",
+  "voice": "",
+  "music": "",
+  "transcript": "",
+  "signature": "",
+  "finalMemory": "",
+  "approvedUrl": ""
+}

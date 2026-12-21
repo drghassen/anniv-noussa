@@ -1,0 +1,200 @@
+.epistle {
+  width: min(100%, 820px);
+  text-align: center;
+  padding-top: clamp(32px, 4vw, 58px);
+}
+.paperSeal {
+  color: #9b633a;
+  margin-bottom: 14px;
+}
+.mailTop {
+  transform-origin: 33px 13px;
+  animation: openMail 0.95s var(--ease);
+}
+@keyframes openMail {
+  from {
+    transform: scaleY(-1.5);
+  }
+}
+.epistle h1 {
+  margin: 10px auto 18px;
+  font-size: clamp(2.4rem, 4.4vw, 4.2rem);
+}
+.prose {
+  text-align: left;
+  margin-top: 26px;
+  hyphens: auto;
+}
+.sheet .prose p {
+  font-size: clamp(1.25rem, 1.76vw, 1.55rem);
+  line-height: 1.52;
+  font-weight: 560;
+}
+.sheet .prose p:first-child,
+.prose em {
+  font-style: italic;
+  font-weight: 650;
+}
+.sheet .prose p:last-child {
+  text-align: center;
+}
+.epistle .link {
+  color: var(--ink);
+  margin-top: 12px;
+  text-decoration-color: #85502a7a;
+}
+.return {
+  width: min(100%, 1650px);
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  align-items: center;
+}
+.lastWords {
+  position: relative;
+  z-index: 1;
+}
+.lastWords .kicker {
+  margin-bottom: 18px;
+}
+.lastWords .kicker i {
+  display: none;
+}
+.lastWords h1 {
+  font-size: clamp(2.3rem, 10.2vw, 4.2rem);
+  margin-bottom: 24px;
+}
+.lastWords > p:not(.signature) {
+  font: 500 clamp(1.3rem, 2vw, 1.9rem) / 1.36 var(--serif);
+  text-wrap: pretty;
+  max-width: 33ch;
+}
+.lastWords > p.greeting {
+  margin: 18px 0 6px;
+  color: var(--gold);
+  font-weight: 600;
+  font-style: italic;
+}
+.lastWords .signature {
+  color: var(--ivory);
+  font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+}
+.lastWords > .row {
+  gap: 16px;
+  margin-top: 24px;
+}
+.lastWords .link {
+  margin: 0;
+  color: var(--ivory);
+}
+.echo {
+  position: relative;
+  width: 100%;
+  color: var(--gold);
+  grid-row: 1;
+  height: clamp(58px, 15vh, 148px);
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  animation: bloom 1.5s var(--ease);
+}
+.echo svg {
+  position: absolute;
+  height: 100%;
+  max-width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px #ffce69);
+}
+.lastImage {
+  width: 90%;
+  height: 100%;
+  position: relative;
+  transform: rotate(6deg);
+}
+.lastImage img {
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px #0006);
+}
+.echo:has(.lastImage) {
+  height: clamp(150px, 26vh, 280px);
+}
+.final .veil {
+  background: linear-gradient(0deg, #0013319c, #03153588 60%, transparent);
+}
+.voice {
+  margin-block: 20px;
+  font-size: 0.825rem;
+  font-variant-numeric: tabular-nums;
+  max-width: min(100%, 400px);
+}
+.voice input {
+  min-width: 40px;
+  height: 44px;
+  flex: 1;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.voice summary {
+  padding-block: 12px;
+  cursor: pointer;
+}
+.voice details {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 860px) {
+  .return {
+    grid-template-columns: 55% 45%;
+    text-align: left;
+    padding-left: 3%;
+  }
+  .lastWords {
+    justify-self: start;
+  }
+  .lastWords .kicker,
+  .lastWords > .row {
+    justify-content: flex-start;
+  }
+  .lastWords .kicker i {
+    display: block;
+  }
+  .lastWords > .row {
+    gap: 30px;
+  }
+  .lastWords h1 {
+    font-size: clamp(3rem, 5.5vw, 6rem);
+  }
+  .echo,
+  .echo:has(.lastImage) {
+    grid-column: 2;
+    grid-row: auto;
+    height: min(42vh, 450px);
+    align-self: start;
+  }
+  .echo svg {
+    width: 100%;
+  }
+  .final .veil {
+    background:
+      linear-gradient(90deg, #04132dce, transparent 93%),
+      linear-gradient(0deg, #051025aa, transparent 49%);
+  }
+}
+@media (max-width: 859px) {
+  .lastWords > p {
+    margin-inline: auto;
+  }
+  .lastWords > p.greeting {
+    margin-inline: auto;
+  }
+  .lastWords .action {
+    padding-inline: 18px;
+  }
+  .lastWords,
+  .return {
+    min-width: 0;
+    width: 100%;
+  }
+  .voice {
+    margin-inline: auto;
+  }
+}

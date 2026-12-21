@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rive-01",
+    "order": 1,
+    "src": "rive.webp",
+    "thumb": "rive-petite.webp",
+    "alt": "Une barque au bord du port dans la lumière du soir",
+    "focus": [50, 35],
+    "title": "Au port",
+    "caption": "Juste avant la tombée de la nuit.",
+    "date": "Juillet"
+  },
+  {
+    "id": "ciel-02",
+    "order": 2,
+    "src": "ciel.jpg",
+    "alt": "La lune dans un ciel bleu profond"
+  }
+]

@@ -1,0 +1,358 @@
+.album .scene {
+  padding-block: 6px;
+}
+.album .veil,
+.etoiles .veil {
+  background:
+    radial-gradient(ellipse at 50% 55%, #164762a8, transparent 66%),
+    linear-gradient(#07122a22, #061330bb);
+}
+.memories {
+  text-align: center;
+  width: min(100%, 1150px);
+}
+.dedication h1 {
+  font-size: clamp(2.2rem, 4vw, 4.35rem);
+  line-height: 1.03;
+  margin: 0.14em 0;
+}
+.motto {
+  font-size: clamp(0.85rem, 1.13vw, 1.2rem);
+  font-weight: 550;
+  color: var(--muted);
+}
+.carousel {
+  position: relative;
+  --cardHeight: clamp(234px, 36svh, 560px);
+  height: var(--cardHeight);
+  width: 100%;
+  display: grid;
+  place-items: center;
+  grid-template-rows: 100%;
+  touch-action: pan-y pinch-zoom;
+  isolation: isolate;
+  margin: clamp(24px, 3.6vh, 50px) auto 0;
+}
+.orbit {
+  position: absolute;
+  inset: 0 3%;
+  color: var(--gold);
+  opacity: 0.55;
+  z-index: -1;
+}
+.orbit svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.orbit path {
+  stroke-dasharray: 1;
+  animation: connect 1.4s var(--ease);
+}
+@keyframes connect {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.heroPhoto {
+  width: 75%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  cursor: zoom-in;
+}
+.print {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  animation: bloom 0.62s var(--ease);
+  position: relative;
+}
+.print img,
+.peek img {
+  position: relative !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: 5px solid #fff8ea;
+  box-shadow: 0 14px 36px #01081999;
+}
+.print,
+.peek {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.print img {
+  max-height: var(--cardHeight);
+  transition: transform 0.45s var(--ease);
+}
+.peek {
+  width: 36%;
+  height: 64%;
+  position: absolute;
+  opacity: 0.65;
+  transition: opacity 0.3s;
+}
+.peek.left {
+  left: 1%;
+  transform: rotate(-9deg);
+}
+.peek.right {
+  right: 1%;
+  transform: rotate(9deg);
+}
+.expand {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  background: #061124b8;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.carousel .round {
+  z-index: 3;
+  position: absolute;
+  background: #091933de;
+}
+.carousel .prev {
+  left: 0;
+}
+.carousel .next {
+  right: 0;
+}
+.legend {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  justify-content: center;
+  margin: 18px auto 13px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  max-width: 58ch;
+  overflow-wrap: anywhere;
+}
+.legend strong {
+  font: italic 550 1.44rem var(--serif);
+  color: var(--ivory);
+}
+.legend p {
+  width: 100%;
+}
+.counter {
+  font: 650 0.78rem var(--sans);
+  letter-spacing: 0.13em;
+  color: var(--gold);
+}
+.albumTools {
+  flex-wrap: nowrap;
+  gap: clamp(4px, 1.1vw, 18px);
+}
+.thumbs {
+  display: flex;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 6px 2px;
+  scrollbar-width: thin;
+}
+.mini {
+  width: 44px;
+  height: 46px;
+  position: relative;
+  flex: none;
+}
+.mini img,
+.photoGrid img {
+  object-fit: cover;
+  opacity: 0.65;
+  border-radius: 2px;
+}
+.mini:focus-visible {
+  outline-offset: -1px;
+}
+[aria-current="true"] img,
+.mini:hover img,
+.photoGrid button:hover img {
+  opacity: 1;
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.memories .action {
+  margin: clamp(14px, 2.3vh, 28px) auto 0;
+}
+.overview {
+  width: min(1040px, 94vw);
+}
+.overview h2 {
+  font-size: 2.4rem;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr));
+  gap: 12px;
+}
+.photoGrid button {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 38vh;
+}
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border-radius: 0;
+  background: #030d20;
+}
+.viewer .inside {
+  padding: calc(60px + env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    calc(12px + env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.viewer .close {
+  top: calc(8px + env(safe-area-inset-top));
+}
+.zoomBox {
+  position: relative;
+  overflow: auto;
+  flex: 1;
+  min-height: 100px;
+  overscroll-behavior: contain;
+}
+.zoomBox > div {
+  position: relative;
+}
+.zoomBox img {
+  object-fit: contain;
+}
+.zoomBar {
+  margin-top: 10px;
+  gap: clamp(5px, 1vw, 18px);
+  font-size: 0.8rem;
+}
+.zoomBar :disabled {
+  opacity: 0.45;
+}
+.verse {
+  max-width: 24em;
+  margin: clamp(32px, 8vh, 80px) auto;
+  font: italic 500 clamp(1.65rem, 3.2vw, 3.4rem) / 1.38 var(--serif);
+  text-wrap: balance;
+}
+.verse p {
+  margin-block: 1em;
+}
+@media (hover: hover) {
+  .heroPhoto:hover img {
+    transform: scale(1.025);
+  }
+  .peek:hover {
+    opacity: 0.95;
+  }
+}
+@media (min-width: 760px) {
+  .heroPhoto {
+    width: 58%;
+  }
+  .peek {
+    height: 75%;
+    width: 38%;
+  }
+  .peek.left {
+    left: 9%;
+  }
+  .peek.right {
+    right: 9%;
+  }
+  .mini {
+    width: 54px;
+    height: 54px;
+  }
+  .thumbs {
+    gap: 8px;
+  }
+  .carousel {
+    --cardHeight: clamp(250px, 38svh, 620px);
+  }
+}
+@media (max-height: 820px) {
+  .album .topbar,
+  .album footer {
+    padding-block: 12px;
+  }
+  .album .action {
+    margin-top: 12px;
+  }
+  .legend {
+    margin: 12px auto 8px;
+  }
+  .carousel {
+    margin-top: 16px;
+  }
+  .mini {
+    height: 44px;
+  }
+}
+@media (max-width: 380px) {
+  .thumbs {
+    max-width: 148px;
+  }
+}
+@media (max-height: 630px) and (orientation: landscape) {
+  .carousel {
+    --cardHeight: 52vh;
+  }
+  .dedication h1 {
+    font-size: 2rem;
+  }
+  .zoomBar {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 410px) {
+  .heroPhoto {
+    width: 71%;
+  }
+  .thumbs {
+    max-width: 148px;
+  }
+}
+
+.thumbs {
+  position: relative;
+}
+.print img:not([src]) {
+  visibility: hidden;
+}
+.peek img,
+.print img {
+  background: #163851;
+}
+.mini {
+  background: #163851;
+}
+.expand {
+  pointer-events: none;
+}

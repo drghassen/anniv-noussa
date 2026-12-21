@@ -1,0 +1,277 @@
+.journey {
+  width: 100%;
+  max-width: 1740px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 49% 51%;
+  padding-inline: 4% 0;
+  padding-bottom: 5vh;
+}
+.opening {
+  z-index: 1;
+}
+.opening .kicker {
+  justify-content: start;
+  margin-bottom: clamp(17px, 2.6vh, 32px);
+  animation: bloom 0.65s var(--ease);
+}
+.opening .kicker i {
+  background: var(--gold);
+  position: relative;
+  width: 48px;
+}
+.opening .kicker i:after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.opening h1 {
+  font-size: clamp(3.6rem, 7.65vw, 9.3rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  animation: bloom 0.95s var(--ease);
+}
+.opening h1 em {
+  font-weight: 500;
+}
+.lede {
+  font-size: clamp(0.98rem, 1.26vw, 1.35rem);
+  line-height: 1.72;
+  font-weight: 450;
+  color: #f0f3fa;
+  margin-top: clamp(19px, 3.6vh, 42px);
+  text-wrap: pretty;
+  animation: bloom 1s var(--ease);
+}
+.launch {
+  justify-content: flex-start;
+  gap: 14px;
+  margin-top: clamp(22px, 4.7vh, 55px);
+  animation: bloom 1.2s var(--ease);
+}
+.flight {
+  position: relative;
+  align-self: center;
+  pointer-events: none;
+  transform: translateY(-7%);
+  width: 100%;
+}
+.route {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.route text {
+  fill: #fff5dc;
+  font: 650 17px var(--sans);
+  letter-spacing: 0.08em;
+  paint-order: stroke;
+  stroke: #14233b55;
+  stroke-width: 4px;
+}
+.routeDetails,
+.still,
+.delivery,
+.fold {
+  transition:
+    opacity 0.42s,
+    transform 0.6s var(--ease);
+}
+.idle .routeDetails,
+.journey:not(.idle) .still,
+.journey:not(.land) .delivery,
+.land .fold {
+  opacity: 0;
+}
+.land .fold {
+  transform: scale(0.18);
+}
+.still,
+.aircraft {
+  filter: drop-shadow(0 3px 13px #ffce8260);
+}
+.still .planeShape {
+  animation: lift 5.6s ease-in-out 2;
+}
+.spark {
+  position: absolute;
+  color: #ffe1a5;
+  animation: gleam 3.2s ease-in-out 3;
+}
+.sp1 {
+  left: 39%;
+  top: 24%;
+}
+.sp2 {
+  left: 78%;
+  top: 28%;
+  animation-delay: 0.8s;
+}
+.sp3 {
+  left: 22%;
+  top: 67%;
+  animation-delay: 1.6s;
+}
+@keyframes gleam {
+  50% {
+    opacity: 0.25;
+    transform: scale(0.65);
+  }
+}
+@keyframes lift {
+  50% {
+    transform: translate(0, 5px) rotate(-2deg);
+  }
+}
+@media (max-width: 790px) and (orientation: portrait) {
+  .journey {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 0 clamp(26px, 11vh, 130px);
+  }
+  .flight {
+    width: min(100%, 470px);
+    transform: none;
+    height: clamp(125px, 23svh, 260px);
+  }
+  .route {
+    height: 100%;
+    width: 100%;
+  }
+  .opening .kicker,
+  .launch {
+    justify-content: center;
+  }
+  .opening .kicker i {
+    display: none;
+  }
+  .opening h1 {
+    font-size: clamp(3.3rem, 14.3vw, 6rem);
+  }
+  .lede {
+    font-size: clamp(0.89rem, 3.8vw, 1.1rem);
+    line-height: 1.6;
+    max-width: 26em;
+  }
+  .voyage .veil {
+    background: linear-gradient(
+      to bottom,
+      #0210292b,
+      #06153377 52%,
+      #06122a44 75%,
+      #04133270
+    );
+  }
+  .voyage .sky {
+    background-position: 79% center;
+  }
+  .route text {
+    font-size: 26px;
+  }
+  .idle .still {
+    transform: translate(275px, 205px) scale(1.45);
+  }
+  .launch {
+    gap: 8px;
+  }
+  .launch .action {
+    padding-inline: 18px;
+  }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .journey {
+    padding-bottom: 0;
+  }
+  .opening .kicker {
+    margin-bottom: 10px;
+  }
+  .flight {
+    height: 115px;
+  }
+  .lede {
+    margin-top: 14px;
+  }
+  .launch {
+    margin-top: 18px;
+  }
+}
+@media (orientation: landscape) and (max-height: 570px) {
+  .journey {
+    padding: 0;
+    grid-template-columns: 55% 45%;
+  }
+  .opening h1 {
+    font-size: clamp(2.5rem, 7vw, 4rem);
+  }
+  .lede {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-top: 13px;
+  }
+  .opening .kicker,
+  .launch {
+    margin-block: 10px;
+  }
+  .launch .action {
+    font-size: 0.8rem;
+    padding: 12px 16px;
+    min-height: 46px;
+  }
+  .wide {
+    display: none;
+  }
+  .route text {
+    font-size: 25px;
+  }
+}
+@media (max-width: 790px) and (orientation: portrait) {
+  .sp1 {
+    left: 24%;
+  }
+  .lede {
+    text-shadow: 0 1px 6px #05142e;
+  }
+  .voyage .sky {
+    background-position: 74% center;
+  }
+  .voyage .veil {
+    background: linear-gradient(
+      #06153318,
+      #061533aa 61%,
+      #04133210 80%,
+      #04133280
+    );
+  }
+}
+
+.sky:after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: url(/art/lanternes.svg) no-repeat;
+  background-position: inherit;
+  background-size: inherit;
+  opacity: 0.68;
+  animation: lamps 2.6s var(--ease);
+}
+@keyframes lamps {
+  0%,
+  28% {
+    opacity: 0;
+  }
+  66% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.68;
+  }
+}

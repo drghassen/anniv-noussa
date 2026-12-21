@@ -1,0 +1,370 @@
+.party,
+.wishing {
+  text-align: center;
+  width: min(100%, 1220px);
+}
+.party {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  align-items: center;
+}
+.gateau .veil {
+  background:
+    radial-gradient(ellipse at 50% 30%, #6f31511a, transparent 60%), #040f28b0;
+}
+.cakeStage {
+  width: min(100%, 46svh, 550px);
+  padding-top: 12%;
+  isolation: isolate;
+  position: relative;
+}
+.cakeStage:before {
+  content: "";
+  position: absolute;
+  inset: -20% -2% 0;
+  z-index: -1;
+  opacity: 0.25;
+  background: radial-gradient(closest-side, #e49053aa, transparent);
+  transition: opacity 0.8s;
+}
+.glowing .cakeStage:before {
+  opacity: 1;
+}
+.cake {
+  position: relative;
+  width: 100%;
+  display: block;
+  animation: bloom 0.9s var(--ease);
+}
+.cake > img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 19px 15px #05091780);
+}
+.candle {
+  position: absolute;
+  width: 2.4%;
+  margin-left: -1.2%;
+  border-radius: 40% 40% 30% 30% / 6% 6% 3% 3%;
+  background:
+    linear-gradient(90deg, #5d371952, transparent 45%, #55371288),
+    repeating-linear-gradient(
+      151deg,
+      #fff1c0 0 10%,
+      #eda846 10% 16%,
+      #fff1c0 16% 23%
+    );
+  box-shadow: 0 2px 2px #92561d69;
+}
+.candle:nth-child(odd) {
+  background:
+    linear-gradient(90deg, #2e363c66, transparent 44%, #333e5159),
+    repeating-linear-gradient(
+      151deg,
+      #4f7eab 0 10%,
+      #f9d989 10% 16%,
+      #4f7eab 16% 23%
+    );
+}
+.wick,
+.flame,
+.wisp {
+  position: absolute;
+  left: 50%;
+  bottom: 98%;
+  translate: -50% 0;
+}
+.wick {
+  height: 13%;
+  background: #382517;
+  width: 20%;
+}
+.flame {
+  bottom: 108%;
+  width: 130%;
+  height: 47%;
+  border-radius: 85% 15% 63% 37% / 76% 33% 67% 24%;
+  background: radial-gradient(
+    ellipse at 50% 70%,
+    white 4%,
+    #fffaaf 40%,
+    #ffbf37 60%,
+    #ff8619
+  );
+  box-shadow:
+    0 0 7px #ffc246,
+    0 0 19px #ff932e,
+    0 0 42px #ffce5799;
+  transform-origin: 50% bottom;
+  animation: flicker 0.83s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  0% {
+    transform: rotate(-12deg) scale(0.87, 1.08);
+  }
+  45% {
+    transform: rotate(-6deg) scale(1, 0.92);
+  }
+  100% {
+    transform: rotate(4deg) scale(0.98, 1);
+  }
+}
+.wisp {
+  bottom: 110%;
+  height: 54%;
+  width: 120%;
+  border-left: 3px solid #fff5d7;
+  border-radius: 49%;
+  filter: blur(2px);
+  animation: rise 1.18s both;
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(17px, -68px) scale(1.8) rotate(20deg);
+  }
+}
+.burst {
+  overflow: clip;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.burst i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  opacity: 0;
+  animation: spread 1.25s var(--ease);
+}
+@keyframes spread {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+.ritual h1 {
+  font-size: clamp(2.25rem, 5vw, 4.65rem);
+  margin: 16px auto 26px;
+  line-height: 1.05;
+}
+.ritual .action,
+.wishing .action {
+  margin: auto;
+}
+.ritual .link {
+  margin-top: 9px;
+}
+.privacy {
+  font-size: 0.76rem;
+  line-height: 1.65;
+  max-width: 34ch;
+  margin: 4px auto;
+  color: var(--muted);
+}
+.note {
+  background: #fff5e2;
+  color: var(--ink);
+  max-width: min(92vw, 580px);
+  border-radius: 5px;
+  text-align: center;
+}
+.note .inside {
+  padding: 46px clamp(24px, 4vw, 54px);
+}
+.note .close {
+  color: var(--ink);
+  background: transparent;
+  border-color: #8b572f5c;
+}
+.note h2 {
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  margin-top: 12px;
+}
+.note .ornament,
+.note .inside > span {
+  color: #90542b;
+}
+.note p {
+  font: 550 clamp(1.25rem, 2.1vw, 1.63rem) / 1.4 var(--serif);
+  margin: 20px auto;
+  text-wrap: pretty;
+}
+.note .inside > span {
+  font: 600 1.55rem var(--pen);
+}
+.wishing {
+  width: min(100%, 980px);
+}
+.wishing h1 {
+  margin-top: 14px;
+}
+.constellation {
+  height: clamp(180px, 34svh, 400px);
+  position: relative;
+  margin-top: 28px;
+  isolation: isolate;
+}
+.constellation > svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  color: #f8e1ab85;
+  animation: bloom 1s var(--ease);
+}
+.celestial {
+  position: absolute;
+  translate: -50% -50%;
+  width: clamp(46px, 6vw, 66px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: transform 0.36s;
+  color: var(--ivory);
+  --tone: var(--gold);
+}
+.celestial:before,
+.celestial:after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  z-index: -1;
+  transition:
+    opacity 0.4s,
+    transform 0.6s;
+}
+.celestial:before {
+  background: radial-gradient(closest-side, var(--tone), transparent);
+  opacity: 0.35;
+  transform: scale(1.6);
+}
+.celestial:after {
+  border: 1px solid var(--tone);
+  opacity: 0;
+}
+.discovered {
+  color: var(--tone);
+}
+.discovered:after {
+  opacity: 0.55;
+}
+.celestial[aria-pressed="true"]:after {
+  opacity: 1;
+  transform: scale(1.2);
+}
+.celestial[aria-pressed="true"]:before {
+  opacity: 0.8;
+  transform: scale(3.2);
+}
+.celestial[aria-pressed="true"] svg {
+  animation: spinStar 0.8s var(--ease);
+}
+.hiddenStar {
+  left: 61%;
+  top: 70%;
+  animation: gleam 1.4s ease-in-out 4;
+  color: var(--gold);
+}
+@keyframes spinStar {
+  from {
+    transform: rotate(-120deg) scale(0.6);
+  }
+}
+.message {
+  min-height: 9em;
+  margin: -10px auto 14px;
+  max-width: 650px;
+  position: relative;
+}
+.message > div {
+  animation: bloom 0.55s var(--ease);
+}
+.message h2 {
+  color: var(--gold);
+  font: italic 500 2.25rem var(--serif);
+}
+.message p {
+  font: 500 clamp(1.35rem, 2vw, 1.8rem) / 1.34 var(--serif);
+  text-wrap: balance;
+  margin-top: 10px;
+}
+@media (hover: hover) {
+  .celestial:hover {
+    transform: scale(1.19);
+  }
+}
+@media (min-width: 840px), (orientation: landscape) and (min-width: 530px) {
+  .party {
+    grid-template-columns: 47% 53%;
+    gap: 0;
+  }
+  .cakeStage {
+    width: min(97%, 70svh, 560px);
+    padding-top: 15%;
+  }
+  .ritual h1 {
+    font-size: clamp(2rem, 4.5vw, 4.4rem);
+  }
+}
+@media (max-height: 700px) {
+  .party {
+    gap: 14px;
+  }
+  .ritual .ornament {
+    display: none;
+  }
+  .ritual h1 {
+    margin: 4px auto 18px;
+  }
+  .ritual .link {
+    margin: 4px auto;
+  }
+  .gateau footer {
+    padding-block: 10px;
+  }
+  .privacy {
+    margin: 0 auto;
+  }
+  .message {
+    margin-bottom: 4px;
+  }
+  .constellation {
+    margin-top: 10px;
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .cakeStage {
+    width: min(86%, 38svh);
+  }
+}
+@media (max-width: 400px) {
+  .celestial svg {
+    max-width: 33px;
+  }
+}
+
+@media (max-width: 520px) {
+  .celestial[aria-pressed="true"]:before {
+    transform: scale(1.9);
+  }
+}
