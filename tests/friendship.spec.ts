@@ -1,6 +1,8 @@
 import { test, expect, type Page, type Locator } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import defaults from "../gift.example.json";
+import giftContent from "../public/cadeau/gift.json";
+import { code } from "../public/cadeau/code.json";
+import type { Gift } from "../src/lib/model";
 
 async function open(page: Page, scene: string) {
   await page.goto("/?scene=" + scene);
@@ -49,12 +51,7 @@ test("Le raccourci des lettres ne remplace pas la saisie du code", async ({
   await open(page, "final");
   await page.locator(".keepLetters").click();
   const envelopes = page.locator(".mailPiece");
-  const gift = {
-    ...defaults,
-    ...JSON.parse(
-      readFileSync("private/gift.json", "utf8").replace(/^\uFEFF/, ""),
-    ),
-  };
+  const gift: Gift = giftContent;
   await expect(envelopes).toHaveCount(gift.capsule.length);
   for (const [index, envelope] of (await envelopes.all()).entries()) {
     await envelope.click();
@@ -82,7 +79,7 @@ test("Le raccourci des lettres ne remplace pas la saisie du code", async ({
     "aria-disabled",
     "true",
   );
-  await page.keyboard.type(readFileSync("private/code.txt", "utf8").trim());
+  await page.keyboard.type(code);
   await expect(page.locator(".keepsakes")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator(".lastWords")).toBeVisible();

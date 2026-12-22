@@ -1,0 +1,80 @@
+[
+  {
+    "id": "souvenir-01",
+    "order": 1,
+    "src": "souvenir-01.jpg",
+    "alt": "Photo de groupe après la soutenance, avec la toque et le diplôme",
+    "title": "Ta soutenance",
+    "date": "2024",
+    "caption": "Mabrouk, ya Noussa !",
+    "note": "J’aurais aimé te montrer cette photo le jour où on stressait pour nos moyennes. « Chouf, ya Noussa. Hédhi enti, ta licence à la main ! »"
+  },
+  {
+    "id": "souvenir-02",
+    "order": 2,
+    "src": "souvenir-02.jpg",
+    "alt": "Photo de groupe sur les marches, avec la toque et l’écharpe 2024",
+    "title": "Ma soutenance",
+    "date": "2024",
+    "caption": "Même jour, on échange les places.",
+    "note": "« Mabrouk pour ta licence ! »\n« Mabrouk lik enti zeda ! »\nZouz licences fi nhar we7ed."
+  },
+  {
+    "id": "souvenir-03",
+    "order": 3,
+    "src": "souvenir-03.jpg",
+    "alt": "Inès en maillot du Brésil au bord de la pelouse du stade",
+    "title": "Le Brésil t’appelle",
+    "caption": "Disponible pour la sélection.",
+    "note": "Si le coach te demande à quel poste tu joues, dis-lui « Bjnab Ghassen ». À l’ISITCOM, c’était toujours ta place."
+  },
+  {
+    "id": "souvenir-04",
+    "order": 4,
+    "src": "souvenir-04.mp4",
+    "hasAudio": true,
+    "alt": "Vidéo de nous deux assis côte à côte à une table",
+    "thumb": "souvenir-04-apercu.jpg",
+    "title": "Bjnab b3adhna",
+    "caption": "Ma nuque se souvient très bien de cette place.",
+    "note": "Konna no93dou bjnab b3adhna w todgni bel porte-mine fi ra9bti. Le lendemain, win no93od ? Bjnabek. Ena zeda ma net3allemch !"
+  },
+  {
+    "id": "souvenir-05",
+    "order": 5,
+    "src": "souvenir-05.jpg",
+    "alt": "Inès sur les marches colorées de Rio au milieu de la foule",
+    "title": "Les marches de Rio",
+    "caption": "De l’ISITCOM à Rio.",
+    "note": "Nous, devant l’idara, on avait déjà la choré. Là, t’as trouvé le décor. Il manque juste quelqu’un pour filmer."
+  },
+  {
+    "id": "souvenir-06",
+    "order": 6,
+    "src": "souvenir-06.jpg",
+    "alt": "Inès à Rio devant la statue du Christ aux bras ouverts",
+    "title": "Rio, bras ouverts",
+    "caption": "Une petite démonstration…",
+    "note": "Écarte les bras comme la statue. Ça, c’est le temps passé sur Meet. Le temps de révision ? Colle ton pouce à ton index. Voilà."
+  },
+  {
+    "id": "souvenir-07",
+    "order": 7,
+    "src": "souvenir-07.jpg",
+    "alt": "Inès devant un gâteau d’anniversaire avec une bougie étincelante",
+    "title": "Ta bougie",
+    "caption": "J’ai une réclamation.",
+    "note": "Moi, pour faire briller cinq bougies, j’ai dû coder un site entier. Toi, t’en allumes une et t’as plus d’effets spéciaux que moi."
+  },
+  {
+    "id": "souvenir-08",
+    "order": 8,
+    "src": "souvenir-08.mp4",
+    "hasAudio": false,
+    "alt": "Courte vidéo en noir et blanc de notre reflet dans une vitre",
+    "thumb": "souvenir-08-apercu.jpg",
+    "title": "Les deux suspects",
+    "caption": "Dernière piste pour la photo où on révise.",
+    "note": "Deux diplômés et aucune photo où on révise. Bellehi, même la photo, on va devoir la piquer à un autre binôme ?"
+  }
+]

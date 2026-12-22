@@ -12,12 +12,12 @@ npm.cmd run setup
 npm.cmd run dev -- --port 3210
 ```
 
-Ouvrir [la première scène](http://127.0.0.1:3210/). Le serveur écoute uniquement sur cette machine. Si les dépendances et le dossier privé sont déjà présents, seule la dernière commande est nécessaire. Pour arrêter le serveur lancé depuis le terminal, utiliser Ctrl+C.
+Ouvrir [la première scène](http://127.0.0.1:3210/). Le serveur écoute uniquement sur cette machine. Si les dépendances sont déjà installées, seule la dernière commande est nécessaire. Pour arrêter le serveur lancé depuis le terminal, utiliser Ctrl+C.
 
-- `npm run setup` crée les fichiers privés manquants sans écraser les fichiers existants. Une copie Git neuve contient des textes d’exemple et reçoit un nouveau code local.
-- Le fichier `private/code.txt` contient exactement quatre chiffres. Conserver les zéros initiaux. Consulter le fichier en privé. Le clavier accepte aussi les chiffres physiques, Retour arrière et Suppr.
+- `npm run setup` vérifie la présence des médias et la cohérence du manifeste avant chaque build.
+- Les quatre chiffres du jeu sont `2312` (23 décembre). La réponse figure dans [code.json](public/cadeau/code.json). Le clavier accepte aussi les chiffres physiques, Retour arrière et Suppr.
 - La mélodie instrumentale ou la musique configurée démarre à l’ouverture du voyage si le navigateur l’autorise. Sinon, elle démarre au premier toucher, au premier clic ou à la première pression sur une touche d’action. Le bouton haut-parleur permet de la couper et de la relancer. Le tempo, le registre et l’accompagnement de la mélodie instrumentale évoluent avec chaque chapitre. Le microphone reste facultatif.
-- En développement, naviguer directement avec les liens ci-dessous. En production, le parcours démarre toujours au début.
+- Le lien principal commence par le voyage. Les liens directs vers les chapitres fonctionnent en local et en production, par exemple `/?scene=album` et `/?scene=final`.
 
 | Chapitre | Aperçu local | Interaction |
 | --- | --- | --- |
@@ -53,23 +53,23 @@ Une fenêtre explique l’ajout à l’écran d’accueil lors de la première v
 
 ## Personnaliser le cadeau
 
-Tous les contenus personnels se trouvent dans `private/`, ignoré par Git. En conserver une sauvegarde séparée. Garder les noms de fichiers simples, sans sous-dossiers ni chemins absolus. Enregistrer les fichiers JSON en UTF-8, puis actualiser la page.
+Les textes et le manifeste se trouvent dans `public/cadeau/`. Enregistrer les fichiers JSON en UTF-8 et garder les noms de fichiers simples. Vérifier que chaque nouveau média est suivi dans Git en ajoutant son chemin aux exceptions de `.gitignore`.
 
 ### Photos et vidéos
 
-1. Placer les souvenirs dans `private/media/`. Utiliser des images JPG, JPEG, PNG, WebP ou AVIF et des vidéos MP4. Pour une vidéo, ajouter une image d’aperçu dans `thumb` et préciser `"hasAudio": false` si le clip est muet. Préparer les orientations et retirer les métadonnées de localisation avant tout partage.
-2. Remplir `private/album.json` avec un tableau d’objets suivant [le manifeste d’exemple](album.example.json). Conserver `[]` en attendant les photos.
+1. Placer les souvenirs dans `public/souvenir/`. Utiliser des images JPG, JPEG, PNG, WebP ou AVIF et des vidéos MP4. Pour une vidéo, ajouter une image d’aperçu dans `thumb` et préciser `"hasAudio": false` si le clip est muet. Préparer les orientations et retirer les métadonnées de localisation avant tout partage.
+2. Remplir `public/cadeau/album.json` avec un tableau d’objets suivant [le manifeste d’exemple](album.example.json). Conserver `[]` en attendant les photos.
 3. Donner à chaque entrée un `id` unique stable, un nom de fichier `src`, une description accessible `alt` et un nombre `order`. Le tri s’effectue par ordre croissant. Les champs `title`, `caption`, `note` et `date` sont facultatifs. La date s’affiche telle quelle. Une `note` remplace le message au verso de cette photo et ajoute « Lire le mot » sous le souvenir. « Toutes les cartes » ouvre la collection.
 4. Pour les grandes collections, ajouter `thumb` avec le nom d’une miniature légère. `focus: [50, 35]` place le point important à 50 % sur l’axe horizontal et à 35 % sur l’axe vertical pour les aperçus recadrés. La photo principale et le lecteur agrandi conservent le cadre complet.
-5. Reporter un `id` dans `finalMemory` de `private/gift.json` pour la photographie du final. Un identifiant vide ou inconnu laisse le ciel visible.
+5. Reporter un `id` dans `finalMemory` de `public/cadeau/gift.json` pour la photographie du final. Un identifiant vide ou inconnu laisse le ciel visible.
 
-Le moteur accepte une liste de longueur variable. Il garde autour du souvenir sélectionné deux voisins et jusqu’à cinq miniatures. La grille complète charge les images à la demande. Les entrées absentes, les doublons et les images illisibles sont écartés.
+Le moteur accepte une liste de longueur variable. Il garde autour du souvenir sélectionné deux voisins et jusqu’à cinq miniatures. La grille complète charge les images à la demande. La préparation du build signale les fichiers manquants et les identifiants en double.
 
 Sans photo réelle, le développement affiche dix cartes marines originales. [Essayer 80 cartes](http://127.0.0.1:3210/?scene=album&demo=80) ou [couper les illustrations](http://127.0.0.1:3210/?scene=album&demo=0). Les valeurs 1 à 500 servent au générateur de test uniquement. Avec un manifeste vide, la production affiche une dédicace, les cartes de la galaxie sans images et le passage au gâteau.
 
 ### Textes, voix et signature
 
-La structure de [gift.example.json](gift.example.json) décrit `private/gift.json`. Modifier les champs voulus en gardant la même structure.
+La structure de [gift.example.json](gift.example.json) décrit `public/cadeau/gift.json`. Modifier les champs voulus en gardant la même structure.
 
 | Champs | Usage |
 | --- | --- |
@@ -90,7 +90,7 @@ La structure de [gift.example.json](gift.example.json) décrit `private/gift.jso
 | `music` | Fichier musical distinct du vocal |
 | `approvedUrl` | Laisser vide tant que l’URL définitive n’a pas été validée |
 
-Déposer la voix et la musique dans `private/media/`, par exemple `message.m4a` et `musique.mp3`. Renseigner uniquement les noms dans `voice` et `music`. Les formats audio servis sont MP3, M4A, WAV et OGG. Vérifier le codec réel sur les appareils destinataires. Le lecteur utilise la durée du fichier et une barre de progression. Le vocal et la demande du micro interrompent la musique et le replay coupe les deux. L’absence du vocal masque le lecteur.
+Déposer la voix et la musique dans `public/souvenir/`, par exemple `message.m4a` et `musique.mp3`. Renseigner uniquement les noms dans `voice` et `music`. Les formats audio servis sont MP3, M4A, WAV et OGG. Vérifier le codec réel sur les appareils destinataires. Le lecteur utilise la durée du fichier et une barre de progression. Le vocal et la demande du micro interrompent la musique et le replay coupe les deux. L’absence du vocal masque le lecteur.
 
 Le micro est ouvert à la demande. Web Audio mesure le niveau sonore local pendant 15 secondes au maximum. Un bruit soutenu peut aussi déclencher l’extinction. Les pistes sont arrêtées dès la détection, l’annulation, le changement de scène ou la mise en arrière-plan. Aucun enregistrement ni envoi du signal. Pour le jeu sans micro, toucher le gâteau ou activer le bouton.
 
@@ -98,14 +98,11 @@ Le micro est ouvert à la demande. Web Audio mesure le niveau sonore local penda
 
 Le sceau de cire porte l’initiale N dans `public/art/rouleau.webp`. La feuille ouverte, `public/art/parchemin.webp`, est découpée par CSS en neuf zones. Les enroulements restent de taille stable et le corps de la lettre suit la hauteur des paragraphes. La dédicace, le vœu et les petits billets utilisent ce même papier. Les ornements, le Ribat et le voilier sont dessinés en SVG dans `src/components/Manuscript.tsx`. Les mouvements sont définis dans `src/styles/manuscript.css`.
 
-Conserver les messages dans les champs de `private/gift.json`. Les modifications du texte n’exigent aucune intervention sur les images. Le message final reste directement sur la mer et le ciel. La carte est une interprétation stylisée de la traversée. Le N du circuit et le tracé de NOUSSA dans le ciel sont spécifiques à ce cadeau. Un autre surnom au final utilise des lettres typographiques.
+Conserver les messages dans les champs de `public/cadeau/gift.json`. Les modifications du texte n’exigent aucune intervention sur les images. Le message final reste directement sur la mer et le ciel. La carte est une interprétation stylisée de la traversée. Le N du circuit et le tracé de NOUSSA dans le ciel sont spécifiques à ce cadeau. Un autre surnom au final utilise des lettres typographiques.
 
-## Confidentialité
+## Accès public
 
-- Le serveur de développement accepte les aperçus directs et les médias locaux. Le garder sur `127.0.0.1`. Ne jamais partager un tunnel vers ce serveur.
-- Le mode production envoie d’abord la couverture et l’indice. La validation du jeu se fait sur le serveur. Les lettres et le manifeste sont retournés après ouverture. Un cookie HttpOnly limite la lecture aux fichiers déclarés pour deux heures dans ce processus Node. Redémarrer le serveur invalide les accès existants.
-- Les quatre chiffres représentent un jeu. Avant tout hébergement, prévoir un véritable contrôle d’accès, HTTPS, une protection contre les tentatives répétées et un stockage privé adapté au serveur. Les fichiers locaux, captures et journaux peuvent contenir des données personnelles. Vérifier les droits de partage de chaque média.
-- Aucune URL publique ou image QR n’est intégrée. `approvedUrl` est une réserve de configuration. La création du QR attendra une validation indépendante de l’adresse finale.
+Les lettres, les indices, les photos et les vidéos sont accessibles directement depuis le site et le dépôt GitHub. Le navigateur vérifie la date du jeu sur place. Aucune session, aucun cookie d’accès et aucune variable de configuration ne sont nécessaires. Les directives `noindex` demandent aux moteurs de recherche de ne pas répertorier le site. Toute personne ayant le lien peut consulter et télécharger les fichiers.
 
 ## Vérifier
 
@@ -117,16 +114,16 @@ npm.cmd run build
 npm.cmd run start -- --port 3211
 ```
 
-Les tests Playwright utilisent Chrome installé et démarrent le serveur de développement sur le port 3210 si nécessaire. Les scénarios à taille fixe demandent explicitement les illustrations de démonstration. Le test des répliques utilise la configuration locale et ouvre le premier mot si le premier souvenir en contient un. Conserver la collection personnelle en place.
+Les tests Playwright utilisent Chrome installé et démarrent le serveur de développement sur le port 3210 si nécessaire. Les scénarios à taille fixe demandent explicitement les illustrations de démonstration. Le test des répliques utilise la configuration publiée et ouvre le premier mot si le premier souvenir en contient un.
 
 Pour vérifier le build en local, ouvrir [la version de production](http://127.0.0.1:3211/) après la dernière commande. Les deux serveurs peuvent coexister sur leurs ports respectifs.
 
 ## Organisation
 
-- `src/app` contient le point d’entrée Next.js et les routes de lecture.
+- `src/app` contient le point d’entrée Next.js, le manifeste et les illustrations de démonstration.
 - `src/components` regroupe la navigation, les dialogues, les contrôles sonores et le micro.
 - `src/scenes` contient le vol, le parchemin scellé, la révélation, l’album, le gâteau, les étoiles, les lettres et le final.
-- `src/lib` rassemble les types, le chargement local, les sessions temporaires et le générateur de démonstration.
+- `src/lib` rassemble les types, le chargement du contenu public et le générateur de démonstration.
 - `src/styles` définit la palette, les échelles de taille, la typographie, les animations et les ajustements des écrans courts.
 - `public/art` contient les illustrations originales du Ribat, du gâteau et des deux parchemins ainsi que les lumières en SVG. Conserver le ratio et les points de repère si ces images changent.
 - `tests` regroupe les scénarios de navigation, de géométrie du vol, de galerie, de micro simulé, de musique, de diplôme, de lettres et d’affichage responsive.

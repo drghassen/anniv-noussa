@@ -32,10 +32,9 @@ function listen(change: () => void) {
 }
 export default function Experience({
   start,
-  ...cover
+  gift,
+  items,
 }: Contents & { start: Scene }) {
-  const [unlocked, unlock] = useState<Contents | null>(null);
-  const { gift, items } = unlocked ?? cover;
   const [scene, setScene] = useState(start);
   const [albumFromFinal, setAlbumFromFinal] = useState(false);
   const [pocket, open] = useState<"capsule" | "circuit" | null>(null);
@@ -111,7 +110,7 @@ export default function Experience({
         }
       />
     ),
-    secret: <Secret {...props} unlock={unlock} />,
+    secret: <Secret {...props} />,
     revelation: <Reveal {...props} />,
     album: (
       <Album {...props} items={items} selected={selected} select={select} />

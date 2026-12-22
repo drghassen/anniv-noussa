@@ -1,7 +1,29 @@
 import { test, expect, type Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import giftContent from "../public/cadeau/gift.json";
+import { code as digits } from "../public/cadeau/code.json";
+import album from "../public/cadeau/album.json";
 import type { Gift } from "../src/lib/model";
-const digits = readFileSync("private/code.txt", "utf8").trim();
+const gift: Gift = giftContent;
+
+test("L’album et les vidéos sont publics dès la première visite", async ({ request }) => {
+  for (const file of ["gift", "album", "code"]) {
+    const response = await request.get("/cadeau/" + file + ".json");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["set-cookie"]).toBeUndefined();
+  }
+  for (const { src, thumb } of album) {
+    const response = await request.get("/souvenir/" + src, {
+      headers: { Range: "bytes=0-31" },
+    });
+    expect(response.status()).toBe(206);
+    expect((await response.body()).length).toBe(32);
+    expect(response.headers()["set-cookie"]).toBeUndefined();
+    if (thumb) {
+      const preview = await request.get("/souvenir/" + thumb);
+      expect(preview.status()).toBe(200);
+    }
+  }
+});
 
 async function start(page: Page, scene: string, params = "") {
   await page.goto("/?scene=" + scene + params);
@@ -101,7 +123,6 @@ test("Parcours complet, corrections rapides, lecture, surprise et replay", async
   await page.locator(".celestial").first().tap();
   await page.locator(".celestial").nth(1).tap();
   await page.locator(".hiddenStar").click();
-  const gift: Gift = JSON.parse(readFileSync("private/gift.json", "utf8").replace(/^\uFEFF/, ""));
   await expect(page.locator(".message h2")).toHaveText(gift.secretWishTitle || "L’étoile surprise");
   await page.locator(".wishing .action").tap();
   for (const chapter of ["amitie", "distance", "amitie", "distance"]) {
@@ -133,9 +154,6 @@ test("Parcours complet, corrections rapides, lecture, surprise et replay", async
 test("Les répliques du cadeau et le mot de la photo sélectionnée", async ({
   page,
 }) => {
-  const gift: Partial<Gift> = JSON.parse(
-    readFileSync("private/gift.json", "utf8").replace(/^\uFEFF/, ""),
-  );
   await page.emulateMedia({ reducedMotion: "reduce" });
   await start(page, "revelation");
   const enter = page.locator(".dedicationInk .action");

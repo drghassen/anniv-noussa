@@ -9,20 +9,16 @@ import Image from "next/image";
 import { GoldDust, Laurel, PaperDecor } from "@/components/Manuscript";
 import { ChevronsDown, ChevronsUp, Delete, RotateCcw } from "lucide-react";
 import { Action, Signature, Star } from "@/components/Shared";
-import type { Contents, SceneProps } from "@/lib/model";
+import type { SceneProps } from "@/lib/model";
+import { code } from "../../public/cadeau/code.json";
 
-export function Secret({
-  gift,
-  go,
-  reduced,
-  unlock,
-}: SceneProps & { unlock: (data: Contents) => void }) {
+export function Secret({ gift, go, reduced }: SceneProps) {
   const [digits, setDigits] = useState("");
   const [status, setStatus] = useState<
-    "open" | "check" | "wrong" | "error" | "success"
+    "open" | "wrong" | "success"
   >("open");
   const [cracked, breakSeal] = useState(false);
-  const locked = status === "check" || status === "success";
+  const locked = status === "success";
   const sealLabel = cracked ? "Sceau brisé" : "Briser le sceau pour un indice";
   function revealHint() {
     if (cracked || locked) return;
@@ -56,45 +52,16 @@ export function Secret({
   }, [press]);
   useEffect(() => {
     if (digits.length !== 4) return;
-    const ac = new AbortController();
-    const deadline = setTimeout(() => {
-      ac.abort();
-      setStatus("error");
-      setDigits("");
-    }, 8000);
-    const id = setTimeout(async () => {
-      setStatus("check");
-      try {
-        const res = await fetch("/ouvrir", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ digits }),
-          signal: ac.signal,
-        });
-        if (!res.ok) throw Error();
-        const { ok, unlocked } = await res.json();
-        clearTimeout(deadline);
-        if (ac.signal.aborted) return;
-        if (ok) {
-          if (unlocked) unlock(unlocked);
-          setStatus("success");
-        } else {
-          setDigits("");
-          setStatus("wrong");
-        }
-      } catch {
-        if (!ac.signal.aborted) {
-          setStatus("error");
-          setDigits("");
-        }
+    const timer = setTimeout(() => {
+      if (digits === code) {
+        setStatus("success");
+      } else {
+        setDigits("");
+        setStatus("wrong");
       }
     }, 65);
-    return () => {
-      clearTimeout(deadline);
-      clearTimeout(id);
-      ac.abort();
-    };
-  }, [digits, unlock]);
+    return () => clearTimeout(timer);
+  }, [digits]);
   const advance = useRef(go);
   useEffect(() => {
     advance.current = go;
@@ -199,12 +166,8 @@ export function Secret({
         <div className="feedback" aria-live="polite">
           {status === "wrong" ? (
             gift.retryHint || "Presque… Essaie encore."
-          ) : status === "error" ? (
-            "La lettre attend encore. Réessaie."
           ) : status === "success" ? (
             "La lettre s’ouvre…"
-          ) : status === "check" ? (
-            "…"
           ) : cracked ? (
             gift.hint
           ) : (
