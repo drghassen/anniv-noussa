@@ -6,8 +6,8 @@
     "alt": "Photo de groupe après la soutenance, avec la toque et le diplôme",
     "title": "Ta soutenance",
     "date": "2024",
-    "caption": "Mabrouk, ya Noussa !",
-    "note": "J’aurais aimé te montrer cette photo le jour où on stressait pour nos moyennes. « Chouf, ya Noussa. Hédhi enti, ta licence à la main ! »"
+    "caption": "Une journée inoubliable.",
+    "note": "L'un de mes plus beaux souvenirs de l'ISITCOM. Après tout le travail, le stress, les nuits blanches w tasbi7 w a7na nekhdmou, te voir enfin avec ta licence, ça m'a fait tellement plaisir."
   },
   {
     "id": "souvenir-02",
@@ -16,17 +16,17 @@
     "alt": "Photo de groupe sur les marches, avec la toque et l’écharpe 2024",
     "title": "Ma soutenance",
     "date": "2024",
-    "caption": "Même jour, on échange les places.",
-    "note": "« Mabrouk pour ta licence ! »\n« Mabrouk lik enti zeda ! »\nZouz licences fi nhar we7ed."
+    "caption": "On l'a fait, ensemble !",
+    "note": "Ce qui rend cette journée encore plus spéciale, c'est qu'on a tous les deux obtenu notre licence le même jour. Après tout ce qu'on a vécu ensemble, on ne pouvait pas rêver d'une meilleure fin pour nos années à l'ISITCOM."
   },
   {
     "id": "souvenir-03",
     "order": 3,
     "src": "souvenir-03.jpg",
     "alt": "Inès en maillot du Brésil au bord de la pelouse du stade",
-    "title": "Le Brésil t’appelle",
-    "caption": "Disponible pour la sélection.",
-    "note": "Si le coach te demande à quel poste tu joues, dis-lui « Bjnab Ghassen ». À l’ISITCOM, c’était toujours ta place."
+    "title": "Ah, ya Noussa !",
+    "caption": "Que de beaux souvenirs…",
+    "note": "Melli na3rfek, même les journées les plus ordinaires deviennent des souvenirs. M3ak, impossible de s'ennuyer. 😂\n\nNchallah dima narek tadh7ek w far7ana, ya Noussa !"
   },
   {
     "id": "souvenir-04",
@@ -36,35 +36,35 @@
     "alt": "Vidéo de nous deux assis côte à côte à une table",
     "thumb": "souvenir-04-apercu.jpg",
     "title": "Bjnab b3adhna",
-    "caption": "Ma nuque se souvient très bien de cette place.",
-    "note": "Konna no93dou bjnab b3adhna w todgni bel porte-mine fi ra9bti. Le lendemain, win no93od ? Bjnabek. Ena zeda ma net3allemch !"
+    "caption": "Ma nuque s'en souvient encore.",
+    "note": "Konna no93dou bjnab b3adhna w todgni bel porte-mine fi ra9bti. Le lendemain, win no93od ? Bjnabek. Ena zeda ma net3allemch !"
   },
   {
     "id": "souvenir-05",
     "order": 5,
     "src": "souvenir-05.jpg",
     "alt": "Inès sur les marches colorées de Rio au milieu de la foule",
-    "title": "Les marches de Rio",
-    "caption": "De l’ISITCOM à Rio.",
-    "note": "Nous, devant l’idara, on avait déjà la choré. Là, t’as trouvé le décor. Il manque juste quelqu’un pour filmer."
+    "title": "Le jour des moyennes",
+    "caption": "Le stress à notre façon.",
+    "note": "Nhar les résultats des moyennes, 3addina nhar kemel nestannew. Stressés tous les deux, w fel le5er nacht7ou 9oddem l'idara. 😂"
   },
   {
     "id": "souvenir-06",
     "order": 6,
     "src": "souvenir-06.jpg",
     "alt": "Inès à Rio devant la statue du Christ aux bras ouverts",
-    "title": "Rio, bras ouverts",
-    "caption": "Une petite démonstration…",
-    "note": "Écarte les bras comme la statue. Ça, c’est le temps passé sur Meet. Le temps de révision ? Colle ton pouce à ton index. Voilà."
+    "title": "Nos soirées sur Meet",
+    "caption": "« Aya, ce soir na9raw bel7a9 ! »",
+    "note": "N7ellou Meet bech na9raw, nal9aw rwe7na na7kiw w nadh7kou toute la soirée. W 9bal ma nor9dou, nemchiw nasr9ou le compte rendu.\n\nW le lendemain, on recommence !"
   },
   {
     "id": "souvenir-07",
     "order": 7,
     "src": "souvenir-07.jpg",
     "alt": "Inès devant un gâteau d’anniversaire avec une bougie étincelante",
-    "title": "Ta bougie",
-    "caption": "J’ai une réclamation.",
-    "note": "Moi, pour faire briller cinq bougies, j’ai dû coder un site entier. Toi, t’en allumes une et t’as plus d’effets spéciaux que moi."
+    "title": "Une bougie de plus",
+    "caption": "Kol 3am w enti bkhir, ya Noussa !",
+    "note": "Nchallah, cette nouvelle année de ta vie sera remplie de réussites, de bonheur et de moments aussi beaux que ceux qu'on a vécus ensemble."
   },
   {
     "id": "souvenir-08",
@@ -73,8 +73,8 @@
     "hasAudio": false,
     "alt": "Courte vidéo en noir et blanc de notre reflet dans une vitre",
     "thumb": "souvenir-08-apercu.jpg",
-    "title": "Les deux suspects",
-    "caption": "Dernière piste pour la photo où on révise.",
-    "note": "Deux diplômés et aucune photo où on révise. Bellehi, même la photo, on va devoir la piquer à un autre binôme ?"
+    "title": "Le meilleur binôme",
+    "caption": "Bien plus que des souvenirs de fac.",
+    "note": "Si c'était à refaire, na5tar nafs el binôme, sans hésiter. Même avec les nuits blanches, les comptes rendus et les coups de porte-mine. 😂"
   }
 ]
