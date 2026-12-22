@@ -1,0 +1,436 @@
+.circuitWindow,
+.keepsakes {
+  text-align: center;
+  width: min(98vw, 1000px);
+  max-width: 98vw;
+  background:
+    radial-gradient(ellipse at 50% 15%, #19416170, transparent 67%),
+    linear-gradient(#041538bb, #041229f2),
+    url(/art/monastir.webp) center top/cover;
+  box-shadow:
+    inset 0 0 0 1px #f6db992c,
+    0 18px 110px #02091dc2;
+}
+.circuitWindow .inside,
+.keepsakes .inside {
+  padding: clamp(48px, 7vh, 74px) clamp(16px, 4vw, 64px) 26px;
+}
+.circuitWindow .close,
+.keepsakes .close,
+.cosmos .close {
+  background: #071933d9;
+  color: var(--ivory);
+}
+.circuitWindow h2,
+.collection h2 {
+  margin: 8px auto 16px;
+  font-size: clamp(2.2rem, 4.55vw, 4.38rem);
+}
+.collection > p:not(.kicker),
+.wiring > p:not(.kicker),
+.awardWords {
+  max-width: 52ch;
+  color: #eeebdc;
+  font: 500 clamp(1.18rem, 2vw, 1.55rem) / 1.3 var(--serif);
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.wiring .action,
+.award .action {
+  margin: 16px auto 0;
+}
+.board {
+  margin: clamp(16px, 4vh, 36px) auto 12px;
+  max-width: 580px;
+  aspect-ratio: 5/3;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  isolation: isolate;
+  background-color: #09253a;
+  background-image: radial-gradient(#efd19f44 1px, transparent 1px);
+  background-size: 19px 19px;
+  box-shadow:
+    inset 0 0 55px #021525,
+    0 0 0 1px #72bdc14a,
+    0 16px 36px #02122b7a;
+  border-radius: 12px;
+}
+.board > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.board button {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  width: clamp(46px, 7vw, 62px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #09253c;
+  color: #f1e9d6;
+  border: 1px solid #92d3db9c;
+  font-weight: 650;
+  touch-action: none;
+  box-shadow:
+    0 0 0 4px #0d2538,
+    0 0 0 5px #8dc5c965;
+}
+.board button.targetPin {
+  color: #ffdb8d;
+  border-color: currentColor;
+  box-shadow:
+    0 0 0 5px #0a2239,
+    0 0 0 6px #f6c87a,
+    0 0 21px #fabb5b80;
+}
+.targetPin:after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid #ffdc92;
+  border-radius: 50%;
+  animation: pulseRing 1.7s ease-out 4;
+}
+.board button[aria-pressed="true"] {
+  background: #ffe3a5;
+  color: #7d421d;
+  box-shadow:
+    inset 0 0 0 4px #f1b760,
+    0 0 24px #ffc46399;
+}
+.liveWire {
+  stroke-dasharray: 1;
+  animation: connect 0.43s var(--ease);
+  filter: drop-shadow(0 0 6px #f9b541);
+}
+.powered {
+  box-shadow:
+    inset 0 0 60px #104867,
+    0 0 0 1px #ffd88966,
+    0 0 50px #e6a05545;
+}
+@keyframes pulseRing {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+.resetBoard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  margin: auto;
+  font-size: 0.83rem;
+  color: #f7d28f;
+}
+.award > svg {
+  width: min(100%, 78svh);
+  height: auto;
+  box-shadow: 0 20px 26px #010b1d8c;
+  animation: unfoldAward 0.82s var(--ease);
+  background: #ffe6bf;
+}
+@keyframes unfoldAward {
+  from {
+    transform: perspective(1200px) rotateX(-15deg) translateY(24px) scale(0.93);
+    opacity: 0.4;
+  }
+}
+.award .awardWords {
+  margin: 20px auto;
+}
+.keepsakes .inside:has(.personalNote) {
+  padding: 12px 6px 18px;
+}
+.personalNote {
+  max-width: 754px;
+  margin: auto;
+}
+.personalNote .back {
+  margin: 0 48px 10px 12px;
+  font-size: 0.82rem;
+}
+.pocketLetter {
+  max-width: 740px;
+  --corner: clamp(40px, 8vw, 77px);
+  --roll: clamp(45px, 10vw, 78px);
+  animation: bloom 0.75s var(--ease);
+  padding-bottom: calc(var(--roll) + 24px);
+}
+.pocketLetter h2 {
+  font: italic 580 clamp(2rem, 3.2vw, 3rem) / 1.05 var(--serif);
+  color: var(--accentInk);
+  margin-top: 12px;
+  outline: none;
+}
+.pocketLetter .prose {
+  margin: 22px auto;
+}
+.pocketLetter .prose p {
+  font-size: clamp(1.18rem, 1.8vw, 1.5rem);
+  line-height: 1.36;
+}
+.pocketLetter .prose p:last-child {
+  font-size: clamp(1.18rem, 1.8vw, 1.5rem);
+}
+.envelopes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(20px, 4vh, 42px) 7%;
+  max-width: 730px;
+  margin: clamp(35px, 6vh, 65px) auto 30px;
+}
+.mailPiece {
+  grid-column: span 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  touch-action: manipulation;
+}
+.mailPiece:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.post {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.63;
+  display: block;
+  isolation: isolate;
+  perspective: 450px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--hue), #432714 47%);
+  transform: rotate(var(--slope));
+  box-shadow: 0 13px 19px #0007;
+  transition: transform 0.35s var(--ease);
+}
+.postSlip {
+  position: absolute;
+  inset: 7% 6%;
+  background: #fff2d7;
+  color: #ad6b2b;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 4px #ffefd3,
+    inset 0 0 0 5px #bc8442;
+  padding-top: 5%;
+  transition: transform 0.45s 0.13s;
+}
+.postFront,
+.postFlap {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+}
+.postFront {
+  background:
+    linear-gradient(36deg, #4832203d, transparent 62%, #fff7), var(--hue);
+  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+}
+.postFront:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(169deg, #84592a77, transparent 64%, #fff3), var(--hue);
+  clip-path: polygon(0 100%, 50% 39%, 100% 100%);
+}
+.postFlap {
+  background:
+    linear-gradient(160deg, #ffffff9e, #ffffff1f 53%, #53351e55), var(--hue);
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  transform-origin: top;
+  transition:
+    transform 0.42s var(--ease),
+    opacity 0.35s;
+}
+.postSeal {
+  position: absolute;
+  top: 37%;
+  left: 39%;
+  width: 22%;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 46% 54% 51% 49%;
+  background: radial-gradient(ellipse at 30% 5%, #c35535, #7c2018 78%);
+  color: #ffdb88;
+  box-shadow:
+    inset 1px 2px #e58352,
+    inset -2px -2px 1px #541712,
+    0 3px 6px #35110091;
+  font: 600 clamp(0.89rem, 1.9vw, 1.53rem) var(--serif);
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+.postSeal:after {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border: 1px solid #e9ae62;
+  border-radius: 50%;
+}
+.untying .postSeal {
+  transform: translateY(58%) rotate(25deg);
+  opacity: 0;
+}
+.untying .postFlap {
+  transform: rotateX(165deg);
+  opacity: 0;
+}
+.untying .postSlip {
+  transform: translateY(-43%);
+}
+.postTitle {
+  font: 550 clamp(1.08rem, 2vw, 1.39rem) / 1.13 var(--serif);
+  max-width: 19ch;
+  text-wrap: balance;
+  margin-top: 18px;
+  color: #fff5da;
+}
+.readStar {
+  position: absolute;
+  top: -10px;
+  right: -9px;
+  color: var(--gold);
+}
+.collection small {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .mailPiece:hover .post {
+    transform: translateY(-6px);
+  }
+}
+@media (max-width: 640px) {
+  .envelopes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 6%;
+    margin: 32px 8px;
+  }
+  .mailPiece:nth-child(4) {
+    grid-column: span 2;
+  }
+  .mailPiece:nth-child(5) {
+    grid-column: 2 / span 2;
+  }
+  .postTitle {
+    margin-top: 12px;
+  }
+  .award .action {
+    font-size: 0.8rem;
+    padding-inline: 15px;
+  }
+  .circuitWindow .inside:has(.award) {
+    padding-inline: 6px;
+  }
+  .collection .kicker,
+  .wiring .kicker {
+    font-size: 0.59rem;
+    letter-spacing: 0.17em;
+  }
+}
+
+.engineerBtn,
+.keepLetters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  line-height: 1.3;
+  font-size: 0.89rem;
+  font-weight: 650;
+  color: var(--ivory);
+  padding: 10px 17px;
+  border-radius: 99px;
+  background: #06152fb0;
+  border: 1px solid #f3c97877;
+}
+.engineerBtn svg,
+.keepLetters svg {
+  color: var(--gold);
+}
+.keepLetters {
+  color: #ffdf9e;
+  border-color: var(--gold);
+}
+.wishing .wishRoads .action {
+  margin: 0;
+}
+.wishRoads {
+  gap: 18px;
+}
+.shortcut {
+  margin: 6px 0 0;
+}
+@media (hover: hover) {
+  .engineerBtn:hover,
+  .keepLetters:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+}
+@media (max-width: 790px) and (orientation: portrait) {
+  .shortcut {
+    margin-inline: auto;
+  }
+  .wishRoads {
+    gap: 5px;
+  }
+  .wishRoads .engineerBtn {
+    border: 0;
+    background: none;
+  }
+}
+@media (max-height: 440px) and (orientation: landscape) {
+  .wishing .wishRoads {
+    grid-area: 3/2;
+    gap: 4px;
+  }
+  .wishing .wishRoads button {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+  .wishRoads .engineerBtn {
+    position: absolute;
+    bottom: 0;
+    left: 4%;
+    border: 0;
+    background: none;
+  }
+  .wishing {
+    position: relative;
+  }
+}
+
+@media (max-width: 430px) and (orientation: portrait) {
+  .etoiles footer {
+    padding-block: 12px;
+  }
+  .etoiles .scene {
+    padding-block: 8px;
+  }
+}
+
+.pocketLetter .laurel .faience,
+.pocketLetter .prose p:last-child,
+.pocketLetter .borderFrame .faience {
+  color: var(--accentInk);
+}
+.award svg:focus {
+  outline: none;
+}

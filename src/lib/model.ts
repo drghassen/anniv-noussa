@@ -1,15 +1,23 @@
 import type defaults from "../../gift.example.json";
-export type Gift = typeof defaults;
+export type Gift = typeof defaults & {
+  retryHint?: string;
+  albumReply?: string;
+  secretWish?: string;
+  capsuleIntro?: string;
+  lastReply?: { button: string; answer: string; aside: string };
+};
 export type Memory = {
   id: string;
   src: string;
   alt: string;
   title?: string;
   caption?: string;
+  note?: string;
   date?: string;
   order: number;
   focus?: [number, number];
   thumb?: string;
+  hasAudio?: boolean;
 };
 export const scenes = [
   "voyage",

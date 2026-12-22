@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Mic, MicOff, RotateCcw, Wind } from "lucide-react";
+import { Cpu, Mic, MicOff, RotateCcw, Wind } from "lucide-react";
 import Image from "next/image";
 import { PaperDecor, GoldDust, Laurel } from "@/components/Manuscript";
 import { Action, Modal, Star } from "@/components/Shared";
@@ -10,7 +10,7 @@ export function Cake({ gift, go, reduced }: SceneProps) {
   const [lit, light] = useState(true);
   const [open, show] = useState(false);
   const reread = useRef<HTMLButtonElement>(null);
-  const mic = useBreath(() => light(false));
+  const { stage, ...mic } = useBreath(() => light(false));
   useEffect(() => {
     if (lit) return;
     const id = setTimeout(
@@ -28,7 +28,7 @@ export function Cake({ gift, go, reduced }: SceneProps) {
   }
   return (
     <section className={`party ${lit ? "glowing" : "smoke"}`}>
-      <div className="cakeStage">
+      <div className="cakeStage" ref={stage}>
         <button
           className="cake"
           onClick={extinguish}
@@ -151,20 +151,29 @@ const places = [
   [76, 40],
   [91, 21],
 ];
-export function Wishes({ gift, go }: SceneProps) {
+export function Wishes({
+  gift,
+  go,
+  engineer,
+}: SceneProps & { engineer: () => void }) {
   const [pick, setPick] = useState(-1);
   const [seen, setSeen] = useState<number[]>([]);
+  const tracing = useRef<{ id: number; star: number } | null>(null);
+  const thread = useRef<SVGLineElement>(null);
   const wishes = gift.wishes;
   const points = wishes.map(
     (_, i) =>
       places[i] ?? [12 + ((i - 6) % 5) * 18, 76 + Math.floor((i - 6) / 5) * 14],
   );
   const special = wishes.length;
+  const sky = [...points, [61, 70]];
   const current =
-    pick === special ? ["Et entre nous…", gift.motto] : wishes[pick];
+    pick === special
+      ? ["Et entre nous…", gift.secretWish || gift.motto]
+      : wishes[pick];
   function choose(i: number) {
     setPick(i);
-    if (!seen.includes(i)) setSeen([...seen, i]);
+    setSeen((list) => (list.includes(i) ? list : [...list, i]));
   }
   return (
     <section className="wishing">
@@ -172,7 +181,50 @@ export function Wishes({ gift, go }: SceneProps) {
       <h1>
         Un ciel de <em>vœux.</em>
       </h1>
-      <div className="constellation">
+      <div
+        className="constellation"
+        role="group"
+        aria-label="Les étoiles de tes vœux"
+        onPointerDown={(event) => {
+          if (!event.isPrimary || event.button !== 0 || tracing.current) return;
+          const star = (event.target as Element).closest<HTMLElement>(
+            "[data-star]",
+          );
+          if (!star) return;
+          const index = Number(star.dataset.star);
+          event.currentTarget.setPointerCapture(event.pointerId);
+          tracing.current = { id: event.pointerId, star: index };
+          choose(index);
+        }}
+        onPointerMove={(event) => {
+          const trace = tracing.current;
+          const line = thread.current;
+          if (trace?.id !== event.pointerId || !line) return;
+          const box = event.currentTarget.getBoundingClientRect();
+          const x = event.clientX - box.left;
+          const y = event.clientY - box.top;
+          const stars = seen.length >= 2 ? sky : points;
+          const hit = stars.findIndex(
+            ([sx, sy]) =>
+              Math.hypot(
+                x - (sx * box.width) / 100,
+                y - (sy * box.height) / 100,
+              ) < 25,
+          );
+          if (hit >= 0 && hit !== trace.star) {
+            trace.star = hit;
+            choose(hit);
+          }
+          line.setAttribute("x2", String((100 * x) / box.width));
+          line.setAttribute("y2", String((100 * y) / box.height));
+          line.style.opacity = "1";
+        }}
+        onLostPointerCapture={(event) => {
+          if (tracing.current?.id !== event.pointerId) return;
+          tracing.current = null;
+          if (thread.current) thread.current.style.opacity = "0";
+        }}
+      >
         <svg
           aria-hidden="true"
           viewBox="0 0 100 100"
@@ -185,10 +237,23 @@ export function Wishes({ gift, go }: SceneProps) {
             vectorEffect="non-scaling-stroke"
             pathLength={1}
           />
+          <polyline
+            className="starPath"
+            points={seen.map((i) => sky[i].join(",")).join(" ")}
+            vectorEffect="non-scaling-stroke"
+          />
+          <line
+            ref={thread}
+            className="starThread"
+            x1={sky[pick]?.[0]}
+            y1={sky[pick]?.[1]}
+            vectorEffect="non-scaling-stroke"
+          />
         </svg>
         {points.map(([x, y], i) => (
           <button
             key={i}
+            data-star={i}
             aria-label={`Étoile ${i + 1}, ${wishes[i][0]}`}
             aria-pressed={i === pick}
             className={`celestial ${seen.includes(i) ? "discovered" : ""}`}
@@ -214,6 +279,8 @@ export function Wishes({ gift, go }: SceneProps) {
         {seen.length >= 2 && (
           <button
             className="celestial hiddenStar"
+            data-star={special}
+            style={{ left: sky[special][0] + "%", top: sky[special][1] + "%" }}
             aria-label="Une étoile secrète"
             aria-pressed={pick === special}
             onClick={() => choose(special)}
@@ -227,9 +294,7 @@ export function Wishes({ gift, go }: SceneProps) {
           <div
             key={pick}
             className={`manuscript ticket ${pick === special ? "extra" : ""}`}
-            style={
-              { "--origin": (points[pick]?.[0] ?? 61) + "%" } as CSSProperties
-            }
+            style={{ "--origin": sky[pick][0] + "%" } as CSSProperties}
           >
             <PaperDecor simple />
             <Laurel motif="star" />
@@ -242,14 +307,20 @@ export function Wishes({ gift, go }: SceneProps) {
               <Star />
             </div>
             <p>
-              Touche une étoile pour découvrir
+              Touche une étoile ou relie-les du doigt
               <br />
-              ce que je te souhaite, {gift.name}.
+              pour découvrir mes vœux, {gift.name}.
             </p>
           </div>
         )}
       </div>
-      <Action onClick={() => go("amitie")}>Lire mes lettres</Action>
+      <div className="wishRoads row">
+        <button className="engineerBtn" onClick={engineer}>
+          <Cpu size={18} />
+          Le défi de l’ingénieure
+        </button>
+        <Action onClick={() => go("amitie")}>Lire mes lettres</Action>
+      </div>
     </section>
   );
 }

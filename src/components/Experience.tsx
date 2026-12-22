@@ -8,14 +8,18 @@ import {
   useSyncExternalStore,
 } from "react";
 import { MotionConfig, motion } from "framer-motion";
-import { ArrowLeft, Maximize, Minimize } from "lucide-react";
+import { ArrowLeft, Maximize, Minimize, Pointer } from "lucide-react";
+import GestureGuide from "./GestureGuide";
 import type { Contents, Scene } from "@/lib/model";
 import { scenes } from "@/lib/model";
 import { Star } from "./Shared";
 import { Cake, Wishes } from "@/scenes/Celebration";
 import { Letter, Finale } from "@/scenes/Letters";
 import Album from "@/scenes/Album";
+import Harbour from "./Harbour";
 import Music from "./Music";
+import Capsule from "@/scenes/Capsule";
+import Circuit from "@/scenes/Circuit";
 import Journey from "@/scenes/Journey";
 import { Secret, Reveal } from "@/scenes/Paper";
 
@@ -32,8 +36,13 @@ export default function Experience({
   const [unlocked, unlock] = useState<Contents | null>(null);
   const { gift, items } = unlocked ?? cover;
   const [scene, setScene] = useState(start);
+  const [albumFromFinal, setAlbumFromFinal] = useState(false);
+  const [pocket, open] = useState<"capsule" | "circuit" | null>(null);
+  const [returning, remember] = useState(false);
+  const shortcut = useRef(false);
   const [selected, select] = useState("");
   const [full, setFull] = useState(false);
+  const [hints, setHints] = useState(true);
   const [problem, setProblem] = useState(false);
   const reduced = useSyncExternalStore(
     listen,
@@ -47,7 +56,12 @@ export default function Experience({
   useEffect(() => {
     const onFull = () => setFull(Boolean(document.fullscreenElement));
     document.addEventListener("fullscreenchange", onFull);
-    const raf = requestAnimationFrame(() => setReady(true));
+    const raf = requestAnimationFrame(() => {
+      setReady(true);
+      try {
+        remember(localStorage.getItem("lettres-ouvertes") === "oui");
+      } catch {}
+    });
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("fullscreenchange", onFull);
@@ -61,27 +75,61 @@ export default function Experience({
     }
   }, [scene]);
   function go(to: Scene) {
-    if (to === "voyage") window.dispatchEvent(new Event("quiet"));
+    setAlbumFromFinal(to === "album" && scene === "final");
+    if (to === "voyage") {
+      shortcut.current = false;
+      window.dispatchEvent(new Event("quiet"));
+    }
+    if (to === "revelation" && shortcut.current) {
+      shortcut.current = false;
+      setScene("final");
+      open("capsule");
+      return;
+    }
     setScene(to);
   }
   const props = { gift, go, reduced };
   const parts = {
-    voyage: <Journey {...props} />,
+    voyage: (
+      <Journey
+        {...props}
+        returnLetters={
+          returning
+            ? () => {
+                shortcut.current = true;
+                go("secret");
+              }
+            : undefined
+        }
+      />
+    ),
     secret: <Secret {...props} unlock={unlock} />,
     revelation: <Reveal {...props} />,
     album: (
       <Album {...props} items={items} selected={selected} select={select} />
     ),
     gateau: <Cake {...props} />,
-    etoiles: <Wishes {...props} />,
+    etoiles: <Wishes {...props} engineer={() => open("circuit")} />,
     amitie: <Letter {...props} chapter={0} />,
     distance: <Letter {...props} chapter={1} />,
-    final: <Finale {...props} items={items} />,
+    final: (
+      <Finale
+        {...props}
+        items={items}
+        letters={() => {
+          remember(true);
+          open("capsule");
+        }}
+        engineer={() => open("circuit")}
+      />
+    ),
   };
   return (
     <MotionConfig reducedMotion="user">
       <div className={`world ${scene}`} data-scene={scene} data-ready={ready}>
-        <div className="sky" aria-hidden="true" />
+        <div className="sky" aria-hidden="true">
+          {!reduced && (scene === "voyage" || scene === "final") && <Harbour />}
+        </div>
         <div className="veil" aria-hidden="true" />
         <header className="topbar">
           {index === 0 ? (
@@ -90,13 +138,16 @@ export default function Experience({
               {gift.name}
             </div>
           ) : (
-            <button className="back" onClick={() => go(scenes[index - 1])}>
+            <button
+              className="back"
+              onClick={() => go(albumFromFinal ? "final" : scenes[index - 1])}
+            >
               <ArrowLeft size={18} />
-              Retour
+              {albumFromFinal ? "Retour au final" : "Retour"}
             </button>
           )}
           <div className="tools">
-            <Music key={gift.music} src={gift.music} />
+            <Music key={gift.music} scene={scene} src={gift.music} />
             {ready && document.fullscreenEnabled && (
               <button
                 className="round"
@@ -113,6 +164,16 @@ export default function Experience({
                 {full ? <Minimize /> : <Maximize />}
               </button>
             )}
+            <button
+              className="round gestureToggle"
+              type="button"
+              aria-pressed={hints}
+              aria-label="Indices gestuels"
+              title={hints ? "Masquer les gestes" : "Afficher les gestes"}
+              onClick={() => setHints(!hints)}
+            >
+              <Pointer />
+            </button>
             {problem && <small role="status">Plein écran indisponible</small>}
           </div>
         </header>
@@ -133,6 +194,13 @@ export default function Experience({
             {parts[scene]}
           </motion.div>
         </main>
+        {pocket === "capsule" && (
+          <Capsule gift={gift} reduced={reduced} close={() => open(null)} />
+        )}
+        {pocket === "circuit" && (
+          <Circuit gift={gift} close={() => open(null)} />
+        )}
+        {ready && hints && <GestureGuide key={scene} />}
         <footer>
           <div
             className="thread"

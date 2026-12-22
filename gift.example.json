@@ -51,5 +51,22 @@
   "transcript": "",
   "signature": "",
   "finalMemory": "",
-  "approvedUrl": ""
+  "approvedUrl": "",
+  "verse": "À nos conversations, à nos fous rires et à nos prochaines aventures.",
+  "postcards": ["À tous les souvenirs qui ne tiennent pas dans une photo."],
+  "capsule": [
+    {
+      "title": "Quand tu veux sourire",
+      "salute": "Mon amie,",
+      "lines": ["Repense à notre dernier fou rire. Moi, je souris déjà."]
+    },
+    {
+      "title": "Quand tu as réussi",
+      "salute": "Bravo à toi,",
+      "lines": ["Prends le temps de savourer ce jour."]
+    }
+  ],
+  "certificate": "Pour tous les fous rires, sur les deux rives de la Méditerranée.",
+  "certificateSign": "Avec toute mon amitié",
+  "circuitNote": "Deux rives reliées par un fil d’or."
 }

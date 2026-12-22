@@ -1,8 +1,11 @@
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, BookOpen, RotateCcw } from "lucide-react";
+import {
+  Cpu, MailOpen, ArrowLeft, BookOpen, RotateCcw, MessageCircleReply,
+} from "lucide-react";
 import { Engraving, PaperDecor } from "@/components/Manuscript";
 import { Action, Signature, Star } from "@/components/Shared";
+import StarName from "@/components/StarName";
 import Voice from "@/components/Voice";
 import type { Memory, SceneProps } from "@/lib/model";
 
@@ -45,9 +48,24 @@ export function Letter({ gift, go, chapter }: { chapter: 0 | 1 } & SceneProps) {
   );
 }
 
-export function Finale({ gift, go, items }: SceneProps & { items: Memory[] }) {
+export function Finale({
+  gift,
+  go,
+  items,
+  letters,
+  engineer,
+  reduced,
+}: SceneProps & {
+  items: Memory[];
+  letters: () => void;
+  engineer: () => void;
+}) {
   const chosen = items.find((item) => item.id === gift.finalMemory);
+  const [cycle, next] = useState(0);
+  const replay = () => next((i) => i + 1);
   const [broken, hide] = useState(false);
+  const [answered, setAnswered] = useState(false);
+  const reply = gift.lastReply;
   return (
     <section className="return">
       <div className="lastWords">
@@ -63,51 +81,67 @@ export function Finale({ gift, go, items }: SceneProps & { items: Memory[] }) {
         {gift.closing.map((s, i) => (
           <p key={i}>{s}</p>
         ))}
+        {reply && (
+          <div className="lastReply">
+            <button
+              type="button"
+              aria-controls="birthday-answer"
+              aria-expanded={answered}
+              onClick={() => {
+                if (!answered && !reduced) replay();
+                setAnswered(!answered);
+              }}
+            >
+              <MessageCircleReply size={18} aria-hidden="true" />
+              {reply.button}
+            </button>
+            <div id="birthday-answer" aria-live="polite">
+              {answered && (
+                <div className="replyText">
+                  <strong>{reply.answer}</strong>
+                  <p>{reply.aside}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
         <p className="greeting">{gift.greeting}</p>
         <Signature gift={gift} />
-        {gift.voice && <Voice src={gift.voice} transcript={gift.transcript} />}
-        <div className="row">
+        {gift.voice && (
+          <Voice
+            onStart={replay}
+            src={gift.voice}
+            transcript={gift.transcript}
+          />
+        )}
+        <div className="kept row">
+          <button className="keepLetters" onClick={letters}>
+            <MailOpen size={20} />
+            Tes lettres pour plus tard
+          </button>
+        </div>
+        <div className="row revisits">
           <button className="action" onClick={() => go("voyage")}>
             <RotateCcw size={18} />
-            Revivre le voyage
+            Rejouer
           </button>
           <button className="link" onClick={() => go("album")}>
             <BookOpen size={16} />
-            L’album
+            Album
+          </button>
+          <button className="engineerBtn" onClick={engineer}>
+            <Cpu size={17} />
+            Le défi
           </button>
         </div>
       </div>
       <div className="echo">
-        <svg viewBox="0 0 520 310" aria-hidden="true">
-          <path
-            d="M6 237 C109 119 199 265 268 140 C324 39 167 67 235 153 Q353 254 484 42"
-            fill="none"
-            stroke="currentColor"
-            strokeDasharray="3 8"
-            strokeWidth="1.6"
-          />
-          {[
-            [6, 237],
-            [83, 192],
-            [182, 195],
-            [268, 140],
-            [228, 95],
-            [235, 153],
-            [330, 186],
-            [406, 149],
-            [484, 42],
-          ].map(([x, y], i) => (
-            <g
-              key={x}
-              transform={`translate(${x} ${y}) scale(${i === 8 ? 1.9 : 0.45 + (i % 3) * 0.3})`}
-            >
-              <path
-                d="M0-16Q0 0 14 0Q0 0 0 16Q0 0-14 0Q0 0 0-16"
-                fill="currentColor"
-              />
-            </g>
-          ))}
-        </svg>
+        <StarName
+          name={gift.name}
+          reduced={reduced}
+          cycle={cycle}
+          replay={replay}
+        />
         {chosen && !broken && (
           <div className="lastImage">
             <Image

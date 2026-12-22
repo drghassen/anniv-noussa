@@ -12,6 +12,8 @@ import "@/styles/celebration.css";
 import "@/styles/letters.css";
 import "@/styles/compact.css";
 import "@/styles/manuscript.css";
+import "@/styles/magic.css";
+import "@/styles/pockets.css";
 export const metadata: Metadata = {
   title: "Une lettre de Monastir",
   description: "Un voyage à travers la Méditerranée.",

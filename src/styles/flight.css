@@ -86,10 +86,11 @@
 .idle .routeDetails,
 .journey:not(.idle) .still,
 .journey:not(.land) .delivery,
-.land .fold {
+.tracing .delivery,
+.land:not(.tracing) .fold {
   opacity: 0;
 }
-.land .fold {
+.land:not(.tracing) .fold {
   transform: scale(0.18);
 }
 .still,
@@ -273,5 +274,121 @@
   }
   100% {
     opacity: 0.68;
+  }
+}
+
+.journey:not(.idle) .spark {
+  display: none;
+}
+.journey:not(.idle) .opening {
+  text-shadow: 0 2px 10px #061533aa;
+}
+.journey:not(.idle) .launch .round {
+  background-color: #0a1c43a6;
+}
+.journey:not(.idle) .launch .round:hover {
+  background-color: #21375b;
+}
+.voyage:has(.journey:not(.idle)) .veil {
+  background-color: #03163544;
+}
+.route .seaWord text {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 20px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  fill: #caf2fb;
+  stroke: none;
+  opacity: 0.8;
+}
+.journey:not(.idle) .flight {
+  transform: translateY(-2%);
+}
+.routeScrub {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0 1rem;
+  white-space: nowrap;
+  font: 650 0.83rem var(--sans);
+  color: #fff3da;
+  text-shadow: 0 1px 4px #06122a;
+  background: radial-gradient(ellipse, #061533cc, transparent 74%);
+}
+.routeScrub input {
+  appearance: none;
+  display: block;
+  width: clamp(120px, 12vw, 200px);
+  height: 44px;
+  accent-color: var(--gold);
+  cursor: ew-resize;
+  filter: drop-shadow(0 1px 4px #061533);
+  background: linear-gradient(to right, #ffe0a4bb 0%, #fff4c9 100%) center/100%
+    2px no-repeat;
+}
+.routeScrub input:focus-visible {
+  border-radius: 24px;
+  outline-offset: -3px;
+  outline-width: 2px;
+}
+.routeScrub input::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffdfa0;
+  box-shadow:
+    0 0 0 4px #ffdfa022,
+    0 0 14px #ffdfa0;
+}
+.routeScrub input::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: none;
+  border-radius: 50%;
+  background: #ffdfa0;
+  box-shadow:
+    0 0 0 4px #ffdfa022,
+    0 0 14px #ffdfa0;
+}
+@media (max-width: 790px) and (orientation: portrait) {
+  .journey:not(.idle) {
+    padding: 15px 0 0;
+  }
+  .journey:not(.idle) .flight {
+    height: min(34svh, 67vw, 350px);
+    transform: none;
+    margin-bottom: 48px;
+  }
+  .journey:not(.idle) .opening h1 {
+    font-size: clamp(2.7rem, 12vw, 5.6rem);
+  }
+  .routeScrub {
+    bottom: -36px;
+  }
+}
+@media (orientation: portrait) and (max-height: 780px) {
+  .journey:not(.idle) .kicker {
+    display: none;
+  }
+  .journey:not(.idle) .launch {
+    margin-top: 16px;
+  }
+  .journey:not(.idle) .lede {
+    margin-top: 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 570px) {
+  .routeScrub {
+    bottom: -40px;
+    font-size: 0.72rem;
+    gap: 8px;
   }
 }

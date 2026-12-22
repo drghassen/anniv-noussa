@@ -1,0 +1,139 @@
+/* A single fingertip is painted in viewport coordinates, including in native dialogs. */
+.gestureLayer,
+.gestureLayer * {
+  pointer-events: none !important;
+  user-select: none;
+}
+.gestureLayer {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  z-index: 100;
+}
+.gestureCue,
+.gestureCue *:not(path) {
+  position: absolute;
+}
+.gestureCue {
+  --finger: clamp(29px, 2.4vw, 36px);
+  --light: #ffcf79;
+  --glow: #fff5cf;
+  width: 0;
+  height: 0;
+  animation: gestureReveal 3.24s both;
+  filter: drop-shadow(0 1px 2px #12213990);
+}
+.gesturePath {
+  inset: 0;
+  animation: showDrag 3.2s cubic-bezier(.35,0,.25,1) both;
+}
+.gestureTrail {
+  transform-origin: 0 50%;
+  transform: rotate(var(--angle));
+  width: var(--length);
+  top: -1px;
+  height: 2px;
+  background: radial-gradient(circle, #fff9d8 1px, transparent 1.4px) left center / 7px 2px repeat-x;
+  filter: drop-shadow(0 0 4px #ffa935);
+  animation: showTrail 3.2s both;
+}
+.gestureTrail::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--light);
+  background: #fff1c145;
+}
+.fingerAngle {
+  transform: scale(var(--mirror), var(--flip)) rotate(-27deg);
+}
+.fineFinger {
+  width: var(--finger);
+  height: auto;
+  left: calc(var(--finger) * -0.38);
+  top: 1px;
+  filter: drop-shadow(0 2px 3px #020e21b8) drop-shadow(0 0 5px #fbb44966);
+  transform-origin: 38% 5%;
+  animation: showTouch 1.58s ease-in-out 2;
+}
+.touchGem, .touchRipple {
+  display: block;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+.touchGem {
+  width: 6px;
+  height: 6px;
+  background: white;
+  box-shadow: 0 0 4px 1px #fff6ca,0 0 12px 4px #ffb341,0 0 24px 8px #ffd68566;
+}
+.touchRipple {
+  width: 27px;
+  height: 27px;
+  border: 1.2px solid var(--glow);
+  box-shadow: inset 0 0 7px #ffc36088, 0 0 7px #ffbf5a99;
+  animation: showRipple 1.58s ease-out 2;
+}
+.gestureSpark {
+  top: -18px;
+  left: 9px;
+  color: var(--glow);
+  width: 9px;
+  height: 13px;
+  background: currentColor;
+  clip-path: polygon(50% 0%,60% 37%,100% 50%,61% 60%,50% 100%,38% 60%,0 50%,38% 37%);
+  animation: showSpark 1.58s .15s ease-out 2 both;
+}
+.gestureSpark.small {
+  left: -18px;
+  top: -8px;
+  width: 6px;
+  height: 9px;
+  color: var(--light);
+  animation-delay: .34s;
+}
+@keyframes gestureReveal {
+  0%, 100% { opacity: 0; }
+  10%, 89% { opacity: 1; }
+}
+@keyframes showTouch {
+  0%, 80%, 100% { transform: translateY(7px) rotate(-3deg); }
+  32%, 41% { transform: translateY(0) scale(.91); }
+  56% { transform: translateY(4px) scale(1.02); }
+}
+@keyframes showRipple {
+  0%, 28% { transform: scale(.25); opacity: 0; }
+  36% { opacity: .96; }
+  93%, 100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes showDrag {
+  0%, 24% { transform: translate(0,0); }
+  67%, 100% { transform: translate(var(--hx),var(--hy)); }
+}
+@keyframes showTrail {
+  0%, 12%, 89%, 100% { opacity: 0; }
+  24%, 72% { opacity: .85; }
+}
+@keyframes showSpark {
+  0%, 22% { transform: translateY(6px) scale(.25); opacity: 0; }
+  46% { transform: translateY(0) scale(1); opacity: 1; }
+  89%, 100% { transform: translateY(-6px) scale(.6); opacity: 0; }
+}
+.gestureToggle[aria-pressed=true] {
+  color: var(--gold);
+  border-color: #efc78499;
+  background: radial-gradient(circle,#ffd87b1c,transparent 73%);
+}
+@media (max-width: 370px) {
+  .topbar, .topbar .tools { gap: 4px; }
+  .topbar .back { gap: 5px; font-size: .8rem; }
+  .topbar .mark { letter-spacing: .12em; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gestureCue { opacity: .9; }
+  .gestureSpark { display: none; }
+}

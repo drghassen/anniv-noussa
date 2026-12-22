@@ -5,6 +5,7 @@ export default function useBreath(blow: () => void) {
     "off" | "wait" | "listening" | "retry" | "error"
   >("off");
   const release = useRef<null | (() => void)>(null);
+  const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const cancel = () => {
       release.current?.();
@@ -41,6 +42,7 @@ export default function useBreath(blow: () => void) {
     }, 15000);
     function dispose() {
       cancelled = true;
+      stage.current?.style.removeProperty("--gust");
       clearTimeout(timeout);
       cancelAnimationFrame(raf);
       stream?.getTracks().forEach((t) => t.stop());
@@ -64,14 +66,23 @@ export default function useBreath(blow: () => void) {
       analyser.fftSize = 1024;
       ctx.createMediaStreamSource(stream).connect(analyser);
       const signal = new Float32Array(analyser.fftSize);
+      const threshold = 0.095;
       let since = 0;
+      let gust = 0;
       set("listening");
       function sample(now: number) {
         analyser.getFloatTimeDomainData(signal);
         const rms = Math.sqrt(
           signal.reduce((s, x) => s + x * x, 0) / signal.length,
         );
-        if (rms > 0.095) {
+        // Ignore the noise floor and smooth small changes without rendering React every frame.
+        const intensity = Math.min(
+          1,
+          Math.max(0, (rms - 0.01) / (threshold - 0.01)),
+        );
+        gust += (intensity - gust) * 0.4;
+        stage.current?.style.setProperty("--gust", gust.toFixed(2));
+        if (rms > threshold) {
           if (!since) since = now;
         } else since = 0;
         if (since && now - since >= 170) {
@@ -92,6 +103,7 @@ export default function useBreath(blow: () => void) {
   }
   return {
     state,
+    stage,
     listen,
     stop,
     active: state === "wait" || state === "listening",

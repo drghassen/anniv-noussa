@@ -87,9 +87,6 @@
     height: 28svh;
   }
 
-  .echo {
-    height: 65px;
-  }
   .lastWords h1 {
     margin-bottom: 14px;
   }
@@ -191,10 +188,6 @@
   .lastWords > p:not(.signature) {
     font-size: 1.18rem;
     margin: 0;
-  }
-  .echo {
-    grid-area: 1/2;
-    align-self: start;
   }
   .lastWords > .row {
     margin-top: 12px;

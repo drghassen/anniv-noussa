@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import type { Gift } from "../src/lib/model";
 const digits = readFileSync("private/code.txt", "utf8").trim();
 
 async function start(page: Page, scene: string, params = "") {
@@ -73,7 +74,7 @@ test("Parcours complet, corrections rapides, lecture, surprise et replay", async
     if (r.status() >= 400) errors.push(String(r.status()));
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await start(page, "voyage");
+  await start(page, "voyage", "&demo=10");
   await page.locator(".launch .action").tap();
   await expect(page.locator(".land")).toBeVisible({ timeout: 1500 });
   await page.locator(".launch .action").tap();
@@ -118,12 +119,66 @@ test("Parcours complet, corrections rapides, lecture, surprise et replay", async
   await expect(page.locator(".final")).toBeVisible();
   await page.locator(".lastWords .link").tap();
   await expect(page.locator(".counter")).toHaveText("2 / 10");
+  await page.getByRole("button", { name: "Retour au final" }).tap();
+  await expect(page.locator(".lastWords")).toBeVisible();
   await start(page, "final");
   await page.getByLabel("Activer la musique").click();
   await page.locator(".lastWords .action").tap();
   await expect(page.getByLabel("Activer la musique")).toBeVisible();
   await expect(page.locator(".idle")).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("Les répliques du cadeau et le mot de la photo sélectionnée", async ({
+  page,
+}) => {
+  const gift: Partial<Gift> = JSON.parse(
+    readFileSync("private/gift.json", "utf8").replace(/^\uFEFF/, ""),
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await start(page, "revelation");
+  const enter = page.locator(".dedicationInk .action");
+  await expect(enter).toHaveText(gift.albumReply || "Découvrir nos souvenirs");
+  await enter.click();
+  await expect(page.locator(".memories")).toBeVisible();
+  const card = page.locator(".readBack");
+  if (await card.count()) {
+    const index = await page.locator(".counter").innerText();
+    await card.tap();
+    await expect(page.locator(".cardBack p")).not.toBeEmpty();
+    await page.keyboard.press("Escape");
+    await expect(card).toBeFocused();
+    await expect(page.locator(".counter")).toHaveText(index);
+  }
+  await start(page, "final");
+  const button = page.locator(".lastReply button");
+  if (gift.lastReply) {
+    await expect(button).toHaveText(gift.lastReply.button);
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+    await button.press("Enter");
+    await expect(page.locator(".replyText strong")).toHaveText(gift.lastReply.answer);
+    await expect(page.locator(".replyText p")).toHaveText(gift.lastReply.aside);
+    await button.tap();
+    await expect(page.locator(".replyText")).toHaveCount(0);
+  } else {
+    await expect(button).toHaveCount(0);
+  }
+});
+
+test("Les huit mots de l’album sont accessibles sans déplacer la galerie", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await start(page, "album", "&demo=8");
+  await page.locator(".explore").tap();
+  const cards = page.locator(".floatingPhoto");
+  await expect(cards).toHaveCount(8);
+  for (let n = 1; n <= 8; n++) {
+    await expect(page.locator(`.floatingPhoto[aria-label^="Lire le mot ${n},"]`)).toBeInViewport();
+  }
+  await cards.last().tap();
+  await expect(page.locator(".skyTimeline")).toHaveValue("5");
+  await expect(page.locator(".cardBack p")).not.toBeEmpty();
 });
 
 for (const n of [1, 2, 5, 10, 30, 50, 80, 104]) {

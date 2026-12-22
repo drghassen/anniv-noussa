@@ -6,7 +6,7 @@ import type { Gift, Memory } from "./model";
 
 const folder = join(process.cwd(), "private");
 export const mediaDir = join(folder, "media");
-const mediaName = /^[^/\\:\x00-\x1F]+\.(jpe?g|png|webp|avif|mp3|wav|m4a|ogg)$/i;
+const mediaName = /^[^/\\:\x00-\x1F]+\.(jpe?g|png|webp|avif|mp3|wav|m4a|ogg|mp4)$/i;
 export function validFile(name: string) {
   return (
     typeof name === "string" && !name.startsWith(".") && mediaName.test(name)

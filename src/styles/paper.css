@@ -21,6 +21,128 @@
   color: var(--gold);
   filter: drop-shadow(0 0 8px #ffc043);
 }
+
+.waxTouch {
+  position: absolute;
+  top: 50%;
+  left: 51.3%;
+  width: 18.6%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.waxTouch::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc(50% - 22px));
+  border-radius: 50%;
+}
+.waxTouch[aria-disabled="false"]::before {
+  border: 1px solid #ffe6a4b8;
+  box-shadow: 0 0 16px #ffcb57;
+  animation: waxHalo 2.4s ease-out 3;
+  opacity: 0;
+}
+.waxTouch[aria-disabled="false"]:is(:hover, :focus-visible)::before {
+  animation: none;
+  opacity: 1;
+}
+.waxTouch[aria-disabled="true"] {
+  cursor: default;
+}
+@keyframes waxHalo {
+  20% {
+    opacity: 0.84;
+  }
+  90%,
+  100% {
+    scale: 1.4;
+    opacity: 0;
+  }
+}
+.waxTouch svg {
+  width: 100%;
+  display: block;
+  fill: none;
+  stroke: #ffda83;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  filter: drop-shadow(-1px 1px 0 #410904);
+  animation: waxSplit 0.58s var(--ease);
+}
+@keyframes waxSplit {
+  from {
+    stroke-dashoffset: 1;
+  }
+  55% {
+    filter: drop-shadow(0 0 5px #fff2af);
+    stroke: white;
+    stroke-width: 5;
+  }
+}
+
+/* Shorten the stock symmetrically while the text keeps its original layout. */
+.revealPage {
+  --tuck: calc((50% - var(--roll)) * var(--rolled));
+}
+.revealPage[data-manual] .paperStock {
+  animation: none;
+  inset-block: var(--tuck);
+}
+.revealPage :is(.dedicationInk, .borderFrame, .goldDust) {
+  clip-path: inset(calc((50% + 12px) * var(--rolled) - 12px) -12px);
+}
+.revealPage[data-manual] :is(.dedicationInk, .borderFrame) {
+  animation: none;
+}
+.revealPage .rollHandle {
+  position: absolute;
+  bottom: var(--tuck);
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  height: max(44px, var(--roll));
+  width: 45%;
+  color: #673317;
+  cursor: grab;
+  touch-action: pinch-zoom;
+  user-select: none;
+  border-radius: 12px;
+}
+.rollHandle svg {
+  filter: drop-shadow(0 1px #fff2ca);
+}
+.rollHandle span {
+  position: absolute;
+  top: 0;
+  translate: 0 -58%;
+  white-space: nowrap;
+  font: 600 clamp(1rem, 4vw, 1.42rem) var(--pen);
+  animation: showHandle 0.48s ease-in;
+}
+.rollHandle:active {
+  cursor: grabbing;
+}
+.revealPage:not([data-manual]) .rollHandle {
+  animation: showHandle 0.96s ease-in;
+}
+@keyframes showHandle {
+  0%,
+  75% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .revealPage[data-manual]:not([data-dragging])
+    :is(.rollHandle, .paperStock, .borderFrame, .dedicationInk, .goldDust) {
+    transition:
+      top 0.48s var(--ease),
+      bottom 0.48s var(--ease),
+      clip-path 0.48s var(--ease);
+  }
+}
 .pad {
   display: grid;
   margin: auto;

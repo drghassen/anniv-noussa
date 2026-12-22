@@ -3,6 +3,13 @@ import { motion, useSpring } from "framer-motion";
 import { RotateCcw, ArrowRight, SkipForward } from "lucide-react";
 import type { SceneProps } from "@/lib/model";
 import { Star } from "@/components/Shared";
+import {
+  Atlas,
+  CloudBank,
+  arrival,
+  departure,
+  itinerary as pathData,
+} from "@/components/Atlas";
 
 function PaperPlane() {
   return (
@@ -21,10 +28,18 @@ function PaperPlane() {
     </g>
   );
 }
-const pathData =
-  "M 488 345 C 453 240 308 286 320 182 C 334 82 490 163 383 223 C 288 276 197 184 85 108";
-export default function Journey({ gift, go, reduced }: SceneProps) {
+export default function Journey({
+  gift,
+  go,
+  reduced,
+  returnLetters,
+}: SceneProps & { returnLetters?: () => void }) {
   const [stage, setStage] = useState<"idle" | "fly" | "land">("idle");
+  const [position, explore] = useState(1);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const routeControl = useRef<HTMLInputElement>(null);
+  const camera = useRef<SVGGElement>(null),
+    wind = useRef<SVGGElement>(null);
   const path = useRef<SVGPathElement>(null),
     plane = useRef<SVGGElement>(null),
     trail = useRef<SVGPathElement>(null);
@@ -43,15 +58,29 @@ export default function Journey({ gift, go, reduced }: SceneProps) {
         "transform",
         `translate(${a.x} ${a.y}) rotate(${angle})`,
       );
+      // The chart, aircraft and ink stay in the same coordinate system.
+      const lens = reduced ? 0 : 0.16 * Math.sin(s * Math.PI);
+      // Keep the northern label below the header while following the plane.
+      const x = ((300 - a.x) * 0.38 - a.x) * lens;
+      const y = -0.45 * a.y * lens;
+      camera.current!.setAttribute(
+        "transform",
+        `translate(${x} ${y}) scale(${1 + lens})`,
+      );
+      wind.current!.setAttribute(
+        "transform",
+        `translate(${reduced ? 0 : s * 110 - 70} ${reduced ? 0 : 12 - s * 26})`,
+      );
       line.style.strokeDasharray = `${d} ${L + 1}`;
       line.dataset.progress = String(s);
       tail.style.strokeDasharray = `${Math.min(d, 74)} ${L + 1}`;
       tail.style.strokeDashoffset = String(-Math.max(0, d - 74));
     }
     if (stage !== "fly") {
-      draw(stage === "land" ? 1 : 0);
+      draw(stage === "land" ? position : 0);
       return;
     }
+    draw(0);
     let frame = 0;
     const start = performance.now();
     function tick(t: number) {
@@ -64,15 +93,15 @@ export default function Journey({ gift, go, reduced }: SceneProps) {
     }
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [stage, reduced]);
+  }, [stage, reduced, position]);
   const initial = stage === "idle";
   const skyX = useSpring(0, { stiffness: 72, damping: 18 });
   const skyY = useSpring(0, { stiffness: 72, damping: 18 });
   return (
     <section
-      className={`journey ${stage}`}
+      className={`journey ${stage}${stage === "land" && position < 1 ? " tracing" : ""}`}
       onPointerMove={(e) => {
-        if (!reduced && e.pointerType === "mouse") {
+        if (initial && !reduced && e.pointerType === "mouse") {
           skyX.set((e.clientX / window.innerWidth - 0.5) * 19);
           skyY.set((e.clientY / window.innerHeight - 0.5) * 13);
         }
@@ -87,17 +116,46 @@ export default function Journey({ gift, go, reduced }: SceneProps) {
           <i />
           Une lettre d’anniversaire
         </p>
-        <h1>
-          De {gift.from}
-          <br />à toi, <em>{gift.name}.</em>
-        </h1>
-        <p className="lede">
-          Il y a des souvenirs qui traversent
-          <br className="wide" /> la Méditerranée sans prendre de billet.
-        </p>
+        {initial ? (
+          <>
+            <h1>
+              De {gift.from}
+              <br />à toi, <em>{gift.name}.</em>
+            </h1>
+            <p className="lede">
+              Il y a des souvenirs qui traversent
+              <br className="wide" /> la Méditerranée sans prendre de billet.
+            </p>
+          </>
+        ) : stage === "fly" ? (
+          <div key="flight">
+            <h1>
+              D’une rive
+              <br />
+              <em>à l’autre.</em>
+            </h1>
+            <p className="lede">
+              Dans cet avion en papier, j’ai glissé
+              <br className="wide" /> un peu de chez nous.
+            </p>
+          </div>
+        ) : (
+          <div key="arrival">
+            <h1>
+              Pour toi,
+              <br />
+              <em>{gift.name}.</em>
+            </h1>
+            <p className="lede">
+              La lettre a traversé la mer.
+              <br className="wide" /> À toi de la déplier.
+            </p>
+          </div>
+        )}
         <div className="launch">
           <button
             className="action"
+            ref={launcher}
             onClick={() => {
               if (initial) setStage(reduced ? "land" : "fly");
               else if (stage === "fly") setStage("land");
@@ -118,16 +176,32 @@ export default function Journey({ gift, go, reduced }: SceneProps) {
           {stage === "land" && (
             <button
               className="round"
-              aria-label="Rejouer le voyage"
-              onClick={() => setStage("fly")}
+              aria-label={
+                reduced ? "Revenir au départ du trajet" : "Rejouer le voyage"
+              }
+              onClick={() => {
+                if (reduced) {
+                  explore(0);
+                  routeControl.current?.focus();
+                  return;
+                }
+                launcher.current?.focus({ preventScroll: true });
+                explore(1);
+                setStage("fly");
+              }}
             >
               <RotateCcw />
             </button>
           )}
         </div>
+        {returnLetters && initial && (
+          <button className="link shortcut" onClick={returnLetters}>
+            Retrouver mes lettres
+          </button>
+        )}
       </div>
-      <div className="flight" aria-hidden="true">
-        <svg viewBox="0 0 600 440" className="route">
+      <div className="flight">
+        <svg aria-hidden="true" viewBox="0 0 600 440" className="route">
           <defs>
             <radialGradient id="aureole">
               <stop stopColor="#ffd98a" stopOpacity=".7" />
@@ -148,52 +222,85 @@ export default function Journey({ gift, go, reduced }: SceneProps) {
             </g>
           </g>
           <g className="routeDetails">
-            <g transform="translate(488 345)">
-              <circle r="35" fill="url(#aureole)" />
-              <circle r="5" fill="#fff6e5" />
-              <text y="86" textAnchor="middle">
-                {gift.from}
-              </text>
-            </g>
-            <text x="85" y="43" textAnchor="middle">
-              {gift.to}
-            </text>
-            <path
-              ref={path}
-              className="line"
-              d={pathData}
-              fill="none"
-              stroke="#efc67b"
-              strokeWidth="2"
-              strokeDasharray="0 2000"
-            />
-            <path
-              ref={trail}
-              d={pathData}
-              fill="none"
-              stroke="#fff6cc"
-              strokeWidth="3"
-              strokeDasharray="0 2000"
-            />
-            <g ref={plane} className="aircraft">
-              <g className="fold">
-                <use href="#plane" />
+            <g ref={camera}>
+              <g mask="url(#atlasFrame)">
+                <Atlas />
+                <g ref={wind}>
+                  <CloudBank />
+                </g>
               </g>
-            </g>
-            <g className="delivery" transform="translate(85 108)">
-              <circle r="80" fill="url(#aureole)" />
-              <image
-                href="/art/rouleau.webp"
-                x="-74"
-                y="-27"
-                width="148"
-                height="54"
-                transform="rotate(-9)"
+              <g transform={`translate(${departure.x} ${departure.y})`}>
+                <circle r="35" fill="url(#aureole)" />
+                <circle r="5" fill="#fff6e5" />
+                <text x="39" y="31">
+                  {gift.from}
+                </text>
+              </g>
+              <circle cx={arrival.x} cy={arrival.y} r="6" fill="#fff6e5" />
+              <text x={arrival.x} y={arrival.y - 48} textAnchor="middle">
+                {gift.to}
+              </text>
+              <path
+                ref={path}
+                className="line"
+                d={pathData}
+                fill="none"
+                stroke="#efc67b"
+                strokeWidth="2"
+                strokeDasharray="0 2000"
               />
+              <path
+                ref={trail}
+                d={pathData}
+                fill="none"
+                stroke="#fff6cc"
+                strokeWidth="3"
+                strokeDasharray="0 2000"
+              />
+              <g ref={plane} className="aircraft">
+                <g className="fold">
+                  <use href="#plane" transform="scale(.71)" />
+                </g>
+              </g>
+              <g
+                className="delivery"
+                transform={`translate(${arrival.x} ${arrival.y})`}
+              >
+                <circle r="80" fill="url(#aureole)" />
+                <image
+                  href="/art/rouleau.webp"
+                  x="-74"
+                  y="-27"
+                  width="148"
+                  height="54"
+                  transform="rotate(-9)"
+                />
+              </g>
             </g>
           </g>
         </svg>
+        {stage === "land" && (
+          <label className="routeScrub">
+            <span>Parcourir le trajet</span>
+            <input
+              type="range"
+              ref={routeControl}
+              min={0}
+              max={100}
+              aria-valuetext={
+                position === 1
+                  ? gift.to
+                  : position === 0
+                    ? gift.from
+                    : `${Math.round(position * 100)} % du trajet`
+              }
+              value={Math.round(position * 100)}
+              onChange={(e) => explore(e.currentTarget.valueAsNumber / 100)}
+            />
+          </label>
+        )}
         <motion.div
+          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,

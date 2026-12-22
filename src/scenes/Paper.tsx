@@ -1,7 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import Image from "next/image";
 import { GoldDust, Laurel, PaperDecor } from "@/components/Manuscript";
-import { Delete, RotateCcw } from "lucide-react";
+import { ChevronsDown, ChevronsUp, Delete, RotateCcw } from "lucide-react";
 import { Action, Signature, Star } from "@/components/Shared";
 import type { Contents, SceneProps } from "@/lib/model";
 
@@ -15,8 +21,14 @@ export function Secret({
   const [status, setStatus] = useState<
     "open" | "check" | "wrong" | "error" | "success"
   >("open");
-  const [hint, showHint] = useState(false);
+  const [cracked, breakSeal] = useState(false);
   const locked = status === "check" || status === "success";
+  const sealLabel = cracked ? "Sceau brisé" : "Briser le sceau pour un indice";
+  function revealHint() {
+    if (cracked || locked) return;
+    breakSeal(true);
+    setStatus("open");
+  }
   const press = useCallback(
     (key: string) => {
       if (locked) return;
@@ -108,6 +120,22 @@ export function Secret({
             unoptimized
           />
           <span className="sealLight" aria-hidden="true" />
+          <button
+            className="waxTouch"
+            title={sealLabel}
+            aria-label={sealLabel}
+            aria-disabled={cracked || locked}
+            onClick={revealHint}
+          >
+            {cracked && (
+              <svg aria-hidden="true" viewBox="0 0 100 100">
+                <path
+                  d="M65 6 55 28 59 33 44 50 51 57 35 75 39 78 31 94M44 50 31 43 22 47 9 35M51 57 66 58 76 71 92 72"
+                  pathLength="1"
+                />
+              </svg>
+            )}
+          </button>
         </div>
         <span className="address">Pour {gift.recipient}</span>
         {status === "success" && <GoldDust />}
@@ -115,9 +143,9 @@ export function Secret({
       <div className="lock">
         <p className="kicker">Pour {gift.recipient}</p>
         <h1>
-          Quatre petits chiffres
+          Quatre chiffres
           <br />
-          <em>entre nous…</em>
+          <em>et c’est parti !</em>
         </h1>
         <div
           className="codeStars"
@@ -170,18 +198,18 @@ export function Secret({
         </div>
         <div className="feedback" aria-live="polite">
           {status === "wrong" ? (
-            "Presque… Essaie encore."
+            gift.retryHint || "Presque… Essaie encore."
           ) : status === "error" ? (
             "La lettre attend encore. Réessaie."
           ) : status === "success" ? (
             "La lettre s’ouvre…"
           ) : status === "check" ? (
             "…"
-          ) : hint ? (
+          ) : cracked ? (
             gift.hint
           ) : (
-            <button className="link" onClick={() => showHint(true)}>
-              Un petit indice ?
+            <button className="link" onClick={revealHint}>
+              Touche le sceau pour un indice
             </button>
           )}
         </div>
@@ -190,20 +218,109 @@ export function Secret({
   );
 }
 
-export function Reveal({ gift, go }: SceneProps) {
+export function Reveal({ gift, go, reduced }: SceneProps) {
+  // Keep the automatic opening until someone takes hold of the lower curl.
+  const letter = useRef<HTMLElement>(null);
+  const [fold, setFold] = useState<number | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const drag = useRef<{
+    id: number;
+    y: number;
+    from: number;
+    travel: number;
+  } | null>(null);
+  const moved = useRef(false);
+  const closed = (fold ?? 0) >= 0.5;
+  const label = closed ? "Dérouler la lettre" : "Enrouler la lettre";
+  useEffect(() => {
+    // On a short landscape screen the closed roll could otherwise leave the viewport.
+    if (dragging || fold === null || !letter.current) return;
+    const bounds = letter.current.getBoundingClientRect();
+    if (bounds.height <= window.innerHeight) return;
+    letter.current.scrollIntoView({
+      block: closed ? "center" : "start",
+      behavior: reduced ? "instant" : "smooth",
+    });
+  }, [closed, dragging, fold, reduced]);
   return (
-    <section className="revealPage sheet manuscript">
+    <section
+      ref={letter}
+      className="revealPage sheet manuscript"
+      data-manual={fold !== null || undefined}
+      data-dragging={dragging || undefined}
+      style={{ "--rolled": fold ?? 0 } as CSSProperties}
+    >
       <PaperDecor />
-      <div className="dedicationInk">
+      <div className="dedicationInk" id="dedication" inert={!!fold}>
         <Laurel motif="moon" />
         <h1>{gift.name},</h1>
         {gift.intro.map((line) => (
           <p key={line}>{line}</p>
         ))}
         <Signature gift={gift} />
-        <Action onClick={() => go("album")}>Découvrir nos souvenirs</Action>
+        <Action onClick={() => go("album")}>
+          {gift.albumReply || "Découvrir nos souvenirs"}
+        </Action>
       </div>
       <GoldDust />
+      <button
+        className="rollHandle"
+        title={label}
+        aria-label={label}
+        aria-controls="dedication"
+        aria-expanded={!closed}
+        onPointerDown={(event) => {
+          if (!event.isPrimary || event.button !== 0 || drag.current) return;
+          const handle = event.currentTarget;
+          handle.setPointerCapture(event.pointerId);
+          moved.current = false;
+          drag.current = {
+            id: event.pointerId,
+            y: event.clientY,
+            from: fold ?? 0,
+            travel: Math.max(
+              1,
+              handle.parentElement!.clientHeight / 2 - handle.clientHeight,
+            ),
+          };
+        }}
+        onPointerMove={(event) => {
+          const start = drag.current;
+          if (start?.id !== event.pointerId) return;
+          const dy = start.y - event.clientY;
+          if (!moved.current && Math.abs(dy) < 5) return;
+          moved.current = true;
+          setDragging(true);
+          setFold(Math.max(0, Math.min(1, start.from + dy / start.travel)));
+        }}
+        onPointerUp={(event) => {
+          const start = drag.current;
+          if (start?.id !== event.pointerId) return;
+          drag.current = null;
+          if (!moved.current) return;
+          setDragging(false);
+          const distance = (start.y - event.clientY) * (start.from ? -1 : 1);
+          setFold(
+            distance > Math.min(54, start.travel / 2)
+              ? 1 - start.from
+              : start.from,
+          );
+        }}
+        onLostPointerCapture={(event) => {
+          const start = drag.current;
+          if (start?.id !== event.pointerId) return;
+          drag.current = null;
+          setDragging(false);
+          setFold(start.from);
+        }}
+        onClick={(event) => {
+          if (event.detail && moved.current) return;
+          setFold(closed ? 0 : 1);
+        }}
+      >
+        {closed && !dragging && <span aria-hidden="true">{label}</span>}
+        {closed ? <ChevronsDown size={19} /> : <ChevronsUp size={19} />}
+      </button>
     </section>
   );
 }

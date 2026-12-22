@@ -1,0 +1,449 @@
+.cosmicLaunch {
+  margin-top: clamp(12px, 2vh, 26px);
+}
+.album .cosmicLaunch .action {
+  margin: 0;
+}
+.explore,
+.skyActions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: #ffe7b4;
+  border: 1px solid #ffd99985;
+  border-radius: 100px;
+  padding: 12px 22px;
+  background: #0a1e3ac9;
+  transition: background 0.22s;
+}
+.explore {
+  min-height: 54px;
+}
+.explore:hover,
+.skyActions button:hover {
+  background: #194363;
+}
+.cosmos {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at center, #56899d55, transparent 58%),
+    linear-gradient(#07132fd6, #08133382 46%, #0b1b3ad1),
+    url(/art/monastir.webp) center/cover,
+    var(--night);
+}
+.cosmos .inside {
+  padding: 0;
+}
+.cosmos .close {
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+}
+.skyShell {
+  display: grid;
+  grid-template-rows: auto minmax(max-content, 1fr) auto;
+  height: 100dvh;
+  padding: calc(18px + env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right))
+    calc(14px + env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
+  text-align: center;
+  overflow-x: clip;
+}
+.skyShell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 41px 76px, #ffeece 1px, transparent 1.6px) 0
+      0/220px 157px,
+    radial-gradient(circle at 50px 20px, #fff9 1px, transparent 1.5px) 0 0/138px
+      177px,
+    radial-gradient(circle at 79px 43px, #f0e4d680 0.8px, transparent 1px) 0
+      0/95px 92px;
+  mask-image: linear-gradient(#0003, #000 23% 62%, transparent);
+}
+.skyHeading h2 {
+  padding-inline: 48px;
+  font: 550 clamp(2rem, 5vw, 4.3rem) / 1.08 var(--serif);
+}
+.skyHeading p {
+  margin: 7px auto 0;
+  color: var(--muted);
+  font-size: clamp(0.78rem, 1.3vw, 0.95rem);
+}
+.skyField {
+  position: relative;
+  width: min(100%, 1250px);
+  min-height: 250px;
+  margin: 0 auto;
+  container-type: size;
+  isolation: isolate;
+  perspective: 1100px;
+}
+.skyLinks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #ffd795bf;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  filter: drop-shadow(0 0 4px #fff1b9);
+}
+.skyLinks circle {
+  fill: #ffe8b0;
+  animation: skyPulse 2.4s ease-in-out 6 alternate;
+}
+.skyLinks g:nth-child(odd) circle {
+  animation-delay: -1.8s;
+}
+@keyframes skyPulse {
+  from {
+    opacity: 0.48;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes skyArrive {
+  from {
+    opacity: 0;
+    transform: translateZ(-300px) rotateY(36deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.floatingPhoto {
+  position: absolute;
+  translate: -50% -50%;
+  width: min(21cqw, 22cqh);
+  aspect-ratio: 1 / 1.12;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  padding: clamp(3px, 0.55cqw, 6px);
+  background: #fef2d7;
+  box-shadow:
+    0 9px 26px #02091f9c,
+    0 0 22px #ffcc6624;
+  transition:
+    scale 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+  animation: skyArrive 0.48s var(--ease) backwards;
+}
+.floatingPhoto:nth-child(odd) {
+  animation-delay: 0.09s;
+}
+.floatingPhoto:nth-of-type(8) {
+  width: min(19cqw, 20cqh);
+}
+.floatingPhoto[aria-current="true"] {
+  width: min(40cqw, 37cqh);
+  box-shadow:
+    0 14px 50px #030f26c9,
+    0 0 45px #ffcc6670;
+  z-index: 1;
+}
+.floatingPhoto:is(:active, :focus-visible) {
+  z-index: 2;
+}
+.floatingPhoto:active {
+  cursor: grabbing;
+  scale: 1.06;
+}
+@media (hover: hover) {
+  .floatingPhoto:hover {
+    scale: 1.06;
+    z-index: 2;
+    box-shadow:
+      0 15px 36px #030f26ee,
+      0 0 24px #ffcf74b5;
+  }
+}
+.skyPrint,
+.cardFront {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #cf9e67, #f9e4bd 68%, #ecc68b);
+}
+.skyPrint:has(.skySeal)::before,
+.cardFront:has(.skySeal)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 19%, 50% 56%, 0 19%);
+  background: linear-gradient(#fff2d9, #ffd898 55%, #8c542b 56%);
+}
+.skyPrint:has(.skySeal)::after,
+.cardFront:has(.skySeal)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 87%, 50% 55%, 100% 87%, 100% 100%, 0 100%);
+  background: linear-gradient(#dfae71 55%, #ffedcc 95%);
+}
+.skyPrint {
+  pointer-events: none;
+}
+.skyPrint img {
+  object-fit: cover;
+}
+.skyPin {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  gap: 1px;
+  left: -6px;
+  top: -9px;
+  border: 1px solid #fddd958a;
+  border-radius: 99px;
+  background: #142541;
+  color: #ffe4a4;
+  padding: 2px 8px 2px 4px;
+  font: 650 0.7rem var(--sans);
+  letter-spacing: 0.05em;
+}
+.skySeal {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin-top: 14%;
+  font: 700 clamp(1rem, 3cqw, 2.3rem) var(--pen);
+  color: #ffe2a9;
+  width: 37%;
+  background: radial-gradient(
+    circle,
+    #a34137,
+    #802022 54%,
+    #c9664a 59%,
+    #74171c 67%
+  );
+  border-radius: 51% 47% 54% 43%;
+  box-shadow: 0 3px 5px #522a1570;
+}
+.postcardSpace {
+  margin: auto;
+  width: min(91vw, 620px);
+  perspective: 1300px;
+  padding-block: 18px;
+  animation: bloom 0.52s var(--ease);
+}
+.skyCard {
+  display: grid;
+  min-height: clamp(268px, 43svh, 435px);
+  transform-style: preserve-3d;
+  transition: transform 0.73s var(--ease);
+}
+.skyCard[data-side="back"] {
+  transform: rotateY(180deg);
+  animation: turnPostcard 0.8s var(--ease);
+}
+@keyframes turnPostcard {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+.cardFront,
+.cardBack {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  box-shadow: var(--lift);
+  border-radius: 4px;
+}
+.cardFront img {
+  object-fit: contain;
+  background: #101c32;
+  border: 5px solid #fff2d5;
+}
+.cardBack {
+  transform: rotateY(180deg);
+  padding: clamp(26px, 4vw, 44px);
+  background:
+    radial-gradient(ellipse at 45% 44%, #fff5dc70, #ffeabd45 73%, #edc690b5),
+    url(/art/parchemin.webp) center/165% 165%,
+    #fff0cd;
+  color: #582d20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  outline: 1px solid #994f257d;
+  outline-offset: -10px;
+}
+.cardBack p {
+  font: 550 clamp(1.5rem, 3.1vw, 2.3rem) / 1.18 var(--serif);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.skyPostmark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #843e27;
+  font: 650 clamp(1.4rem, 3vw, 2rem) var(--pen);
+}
+.skyStamp {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 57px;
+  border: 2px dashed #bc8344;
+  outline: 1px solid #994f257d;
+  outline-offset: -5px;
+  rotate: 8deg;
+  background: #ebc17d70;
+  padding-bottom: 5px;
+  font: 750 0.65rem var(--sans);
+}
+.skySignature {
+  text-align: right;
+  color: #843e27;
+  font: 650 clamp(1.4rem, 3vw, 2rem) var(--pen);
+}
+.skyControls {
+  padding: 4px 0 calc(4px + env(safe-area-inset-bottom));
+}
+.skyIndex {
+  font-size: 0.85rem;
+  min-height: 40px;
+  gap: 5px 14px;
+  color: var(--ivory);
+  text-shadow: 0 1px 5px #000;
+}
+.skyIndex span:first-child {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+}
+.skyIndex button {
+  width: 44px;
+  height: 40px;
+  color: var(--gold);
+}
+.skyTimeline {
+  appearance: none;
+  width: min(calc(100% - 126px), 390px);
+  height: 44px;
+  margin: 0 5px;
+  cursor: pointer;
+  background:
+    linear-gradient(#ffe3aab5, #ffe3aab5) center/100% 1px no-repeat,
+    radial-gradient(circle, #ffe9bcad 1.5px, transparent 2px) center/18px 100%;
+}
+.skyTimeline::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  rotate: 45deg;
+  border: 2px solid var(--ivory);
+  background: var(--gold);
+  box-shadow: 0 0 12px #f8d080;
+}
+.skyTimeline::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  rotate: 45deg;
+  border: 2px solid var(--ivory);
+  border-radius: 0;
+  background: var(--gold);
+  box-shadow: 0 0 12px #f8d080;
+}
+@media (max-width: 540px) {
+  .cosmicLaunch {
+    gap: 8px;
+  }
+  .cosmicLaunch .explore,
+  .album .cosmicLaunch .action {
+    font-size: 0.79rem;
+    padding: 12px 14px;
+    gap: 6px;
+    min-height: 46px;
+  }
+  .skyActions button {
+    font-size: 0.8rem;
+    gap: 6px;
+    padding: 11px 14px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .skyShell {
+    padding-block: max(5px, env(safe-area-inset-top))
+      max(5px, env(safe-area-inset-bottom));
+  }
+  .skyHeading h2 {
+    font-size: 1.9rem;
+  }
+  .skyHeading p {
+    margin-top: 2px;
+  }
+  .skyField {
+    min-height: 196px;
+  }
+  .skyControls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    padding: 4px 0;
+    flex-wrap: wrap;
+  }
+  .skyNav {
+    flex: 1 1 240px;
+    max-width: 460px;
+  }
+  .skyIndex span:not(:first-child) {
+    display: none;
+  }
+  .skyCard {
+    min-height: 200px;
+  }
+  .postcardSpace {
+    padding: 7px 0;
+    width: min(78vw, 620px);
+  }
+  .cardBack {
+    padding: 18px 32px;
+    gap: 2px;
+  }
+  .cardBack p {
+    font-size: 1.32rem;
+  }
+  .skyActions button {
+    font-size: 0.78rem;
+    padding: 8px 12px;
+  }
+  .skyPostmark,
+  .skySignature {
+    font-size: 1.35rem;
+  }
+  .skyStamp {
+    width: 38px;
+    height: 44px;
+  }
+  .skyStamp svg {
+    height: 24px;
+  }
+}

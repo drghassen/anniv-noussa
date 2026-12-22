@@ -356,3 +356,152 @@
 .expand {
   pointer-events: none;
 }
+
+
+.memoryFrame {
+  display: contents;
+  position: relative;
+}
+.clipBadge {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  border-radius: 50%;
+  background: #071733c9;
+  color: #ffe4a1;
+  border: 1px solid #fff1beaa;
+}
+.mini .clipBadge, .skyPrint .clipBadge, .photoGrid .clipBadge {
+  width: 26px;
+  height: 26px;
+}
+.albumVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #030d20;
+}
+.cardFront .albumVideo {
+  border: 5px solid #fff2d5;
+}
+.carousel[data-video="true"] {
+  --cardHeight: clamp(252px, 44svh, 620px);
+}
+.heroClip {
+  cursor: auto;
+  pointer-events: none;
+}
+.clipPrint {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 9 / 16;
+  pointer-events: auto;
+  border: 4px solid #fff3d8;
+  border-radius: 4px;
+  background: #08182e;
+  box-shadow: 0 15px 34px #0108199c, 0 0 24px #edb75b22;
+  overflow: hidden;
+}
+.clipOpen {
+  position: absolute;
+  inset: 0;
+  cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+}
+.clipOpen .expand {
+  bottom: auto;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  background: #04112494;
+  border: 1px solid #fff3d766;
+}
+.clipTools {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 1px 2px;
+  background: linear-gradient(transparent, #000c20cb);
+  pointer-events: none;
+}
+.clipTools button {
+  width: 44px;
+  height: 44px;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  color: #fff5dc;
+}
+.clipTools svg {
+  width: 19px;
+  filter: drop-shadow(0 1px 3px #031124);
+}
+.clipTools button:hover { color: var(--gold); }
+.clipPrint button:focus-visible { outline-offset: -4px; }
+.clipProgress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .23s linear;
+  pointer-events: none;
+}
+.clipError {
+  position: relative;
+  padding: 14px;
+  max-width: 24ch;
+  background: #0b1930;
+  border-radius: 10px;
+  margin: auto;
+}
+@media (max-height: 600px) {
+  .album .carousel[data-video="true"] { --cardHeight: max(183px, 39svh); }
+}
+
+.legend:has(.readBack) {
+  align-items: center;
+  gap: 2px 12px;
+  margin-top: 8px;
+}
+.legend .readBack {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  min-height: 44px;
+  color: #ffdc97;
+  font-size: 0.81rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #ffdc9770;
+}
+.legend .readBack:hover {
+  color: var(--ivory);
+}
+.legend:has(.readBack) p {
+  color: var(--ivory);
+  text-wrap: balance;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+@media (max-width: 500px) {
+  .legend:has(.readBack) {
+    column-gap: 8px;
+  }
+  .legend:has(.readBack) strong {
+    font-size: 1.18rem;
+  }
+}

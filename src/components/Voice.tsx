@@ -9,9 +9,11 @@ function clock(time: number) {
 export default function Voice({
   src,
   transcript,
+  onStart,
 }: {
   src: string;
   transcript: string;
+  onStart: () => void;
 }) {
   const ref = useRef<HTMLAudioElement>(null);
   const [playing, play] = useState(false);
@@ -54,6 +56,9 @@ export default function Voice({
         aria-label="Message vocal"
         preload="metadata"
         onPlay={() => play(true)}
+        onPlaying={(e) => {
+          if (e.currentTarget.currentTime < 0.4) onStart();
+        }}
         onPause={() => play(false)}
         onTimeUpdate={(e) => seek(e.currentTarget.currentTime)}
         onDurationChange={(e) => {
