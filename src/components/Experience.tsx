@@ -18,7 +18,7 @@ import { Letter, Finale } from "@/scenes/Letters";
 import Album from "@/scenes/Album";
 import Harbour from "./Harbour";
 import Music from "./Music";
-import IphoneGift, { guideSeen, phoneView, type PhoneView } from "./IphoneGift";
+import InstallGift, { guideSeen, useGiftInstall } from "./InstallGift";
 import Capsule from "@/scenes/Capsule";
 import Circuit from "@/scenes/Circuit";
 import Journey from "@/scenes/Journey";
@@ -53,14 +53,13 @@ export default function Experience({
   const main = useRef<HTMLElement>(null);
   const index = scenes.indexOf(scene);
   const [ready, setReady] = useState(false);
-  const [phone, setPhone] = useState<PhoneView>(null);
+  const installation = useGiftInstall();
   const [prompt, setPrompt] = useState(start === "voyage");
   useEffect(() => {
     const onFull = () => setFull(Boolean(document.fullscreenElement));
     document.addEventListener("fullscreenchange", onFull);
     const raf = requestAnimationFrame(() => {
       setReady(true);
-      setPhone(phoneView());
       try {
         remember(localStorage.getItem("lettres-ouvertes") === "oui");
         if (localStorage.getItem(guideSeen)) setPrompt(false);
@@ -98,8 +97,8 @@ export default function Experience({
     voyage: (
       <Journey
         {...props}
-        install={phone && phone !== "installed" &&
-          <IphoneGift embedded={phone === "embedded"} initial={prompt} />}
+        install={ready && installation &&
+          <InstallGift {...installation} initial={prompt} />}
         returnLetters={
           returning
             ? () => {
