@@ -1,49 +1,10 @@
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Check, CircleCheck, Copy, Download, Ellipsis, EllipsisVertical, Share, SquarePlus } from "lucide-react";
 import { Modal, Star } from "./Shared";
 
-// Keep the original key so returning iPhone visitors keep their preference.
-export const guideSeen = "monastir-guide-iphone";
-type InstallRequest = Event & {
-  prompt(): Promise<{ outcome: "accepted" | "dismissed" }>;
-};
-type InstallAction = () => Promise<void>;
-
-export function useGiftInstall() {
-  const [request, setRequest] = useState<InstallRequest | null>(null);
-  const [installed, setInstalled] = useState(false);
-  useEffect(() => {
-    function capture(event: Event) {
-      event.preventDefault();
-      setRequest(event as InstallRequest);
-    }
-    function finish() {
-      setInstalled(true);
-      setRequest(null);
-      try { localStorage.setItem(guideSeen, "oui"); } catch {}
-    }
-    window.addEventListener("beforeinstallprompt", capture);
-    window.addEventListener("appinstalled", finish);
-    return () => {
-      window.removeEventListener("beforeinstallprompt", capture);
-      window.removeEventListener("appinstalled", finish);
-    };
-  }, []);
-  async function install() {
-    if (!request) return;
-    // Browsers allow just one invocation per event.
-    setRequest(null);
-    try {
-      const choice = await request.prompt();
-      if (choice?.outcome === "accepted") setInstalled(true);
-    } catch {
-      // Keep the manual steps available when the browser refuses the request.
-    }
-  }
-  return installed ? null : { install: request ? install : null };
-}
+import { getInstallation, guideSeen, install, subscribe } from "@/lib/installation";
 
 function installationGuide() {
   const preview = process.env.NODE_ENV === "development"
@@ -121,15 +82,25 @@ function Emblem() {
   );
 }
 
-export default function InstallGift({ install, initial }: { install: InstallAction | null; initial: boolean }) {
+export default function InstallGift({ initial }: { initial: boolean }) {
+  const request = useSyncExternalStore(subscribe, getInstallation, () => null);
   const [guide] = useState(installationGuide);
   const [open, show] = useState(initial);
   const [copy, copied] = useState<"ready" | "manual" | "ok">("ready");
-  if (!guide) return null;
+  if (!guide || request === "installed") return null;
   const { device, browser, needsBrowser } = guide;
   function close() {
     try { localStorage.setItem(guideSeen, "oui"); } catch {}
     show(false);
+  }
+  async function startInstall() {
+    copied("ready");
+    if (request) {
+      const result = install();
+      close();
+      if (await result) return;
+    }
+    show(true);
   }
   async function copyLink() {
     try {
@@ -144,17 +115,17 @@ export default function InstallGift({ install, initial }: { install: InstallActi
       <button
         className="installGuide"
         aria-haspopup="dialog"
-        onClick={() => { copied("ready"); show(true); }}
+        onClick={startInstall}
       >
-        <SquarePlus size={17} /> Installer sur mon {device}
+        <SquarePlus size={17} /> {device === "PC" ? "Installer cette gift" : `Installer sur mon ${device}`}
       </button>
       {open && createPortal(
         <Modal label={`Installer mon cadeau sur ${device}`} mode="phoneGuide" close={close}>
           <Emblem />
           <h2>Installe ton cadeau{" "}<em>sur ton {device}</em></h2>
-          {install ? (
+          {request ? (
             <>
-              <button className="action copyAction" onClick={install}>
+              <button className="action copyAction" onClick={startInstall}>
                 <Download size={18} /> Installer mon cadeau
               </button>
               <button className="link continueGift" onClick={close}>Continuer ici</button>

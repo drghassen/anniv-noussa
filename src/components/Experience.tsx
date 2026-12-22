@@ -18,7 +18,8 @@ import { Letter, Finale } from "@/scenes/Letters";
 import Album from "@/scenes/Album";
 import Harbour from "./Harbour";
 import Music from "./Music";
-import InstallGift, { guideSeen, useGiftInstall } from "./InstallGift";
+import InstallGift from "./InstallGift";
+import { guideSeen } from "@/lib/installation";
 import Capsule from "@/scenes/Capsule";
 import Circuit from "@/scenes/Circuit";
 import Journey from "@/scenes/Journey";
@@ -53,7 +54,6 @@ export default function Experience({
   const main = useRef<HTMLElement>(null);
   const index = scenes.indexOf(scene);
   const [ready, setReady] = useState(false);
-  const installation = useGiftInstall();
   const [prompt, setPrompt] = useState(start === "voyage");
   useEffect(() => {
     const onFull = () => setFull(Boolean(document.fullscreenElement));
@@ -97,8 +97,7 @@ export default function Experience({
     voyage: (
       <Journey
         {...props}
-        install={ready && installation &&
-          <InstallGift {...installation} initial={prompt} />}
+        install={ready && <InstallGift initial={prompt} />}
         returnLetters={
           returning
             ? () => {
