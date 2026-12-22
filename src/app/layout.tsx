@@ -14,8 +14,12 @@ import "@/styles/compact.css";
 import "@/styles/manuscript.css";
 import "@/styles/magic.css";
 import "@/styles/pockets.css";
+import "@/styles/iphone.css";
 export const metadata: Metadata = {
   title: "Une lettre de Monastir",
+  applicationName: "Mon cadeau",
+  appleWebApp: { capable: true, title: "Mon cadeau", statusBarStyle: "black-translucent" },
+  icons: { apple: [{ url: "/icons/lettre-180.png", sizes: "180x180", type: "image/png" }] },
   description: "Un voyage à travers la Méditerranée.",
   robots: { index: false, follow: false },
 };

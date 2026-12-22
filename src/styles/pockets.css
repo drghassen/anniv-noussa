@@ -184,6 +184,62 @@
 .pocketLetter .prose p:last-child {
   font-size: clamp(1.18rem, 1.8vw, 1.5rem);
 }
+.prose .journalLine {
+  position: relative;
+  padding-inline-start: 1.1em;
+}
+.journalLine span {
+  display: block;
+  font: 800 clamp(.72rem, 1vw, .85rem)/1.5 var(--sans);
+  color: var(--accentInk, #85401c);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  margin-bottom: .32em;
+}
+.journalLine::before, .journalLine::after {
+  content: "";
+  position: absolute;
+}
+.journalLine::before {
+  left: 6px;
+  top: 1em;
+  bottom: -.66em;
+  width: 1px;
+  background: linear-gradient(#aa762d99, #aa762d33);
+}
+.journalLine:not(:has(+ .journalLine))::before { bottom: .25em; }
+.journalLine::after {
+  top: .26em;
+  left: 3px;
+  width: 7px;
+  height: 7px;
+  background: var(--accentInk, #954421);
+  box-shadow: 0 0 0 2px #fff2ce, 0 0 0 3px #b68643;
+  transform: rotate(45deg);
+}
+.pocketLetter .prose .journalLine:last-child {
+  text-align: left;
+  font-style: normal;
+  font-weight: 560;
+  color: inherit;
+}
+.pocketLetter .lastReply {
+  margin: 18px auto;
+}
+.pocketLetter .lastReply button {
+  background: #12314a;
+  border-color: #987042;
+  padding-inline: 14px;
+}
+.pocketLetter .replyText strong {
+  color: var(--accentInk);
+  font: 700 clamp(1.45rem, 4vw, 2rem)/1.5 var(--serif);
+  letter-spacing: .035em;
+}
+.pocketLetter .replyText p {
+  text-wrap: balance;
+  line-height: 1.34;
+}
 .envelopes {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));

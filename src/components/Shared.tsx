@@ -1,7 +1,55 @@
-import { ArrowRight, X } from "lucide-react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { ArrowRight, MessageCircleReply, X } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
-import type { Gift } from "@/lib/model";
+import type { Gift, Reply } from "@/lib/model";
+
+export function LetterLine({ text, motto }: { text: string; motto?: string }) {
+  const split = text.indexOf("\n");
+  const body = text.slice(split + 1);
+  const start = motto ? body.indexOf(motto) : -1;
+  return (
+    <p className={split > 0 ? "journalLine" : undefined}>
+      {split > 0 && <><span>{text.slice(0, split)}</span>{"\n"}</>}
+      {motto && start >= 0 ? (
+        <>
+          {body.slice(0, start)}
+          <em>{motto}</em>
+          {body.slice(start + motto.length)}
+        </>
+      ) : body}
+    </p>
+  );
+}
+
+export function Conversation({ reply, onReveal }: { reply: Reply; onReveal?: () => void }) {
+  const [answered, setAnswered] = useState(false);
+  const id = useId();
+  return (
+    <div className="lastReply">
+      <button
+        type="button"
+        aria-controls={id}
+        aria-expanded={answered}
+        onClick={() => {
+          if (!answered) onReveal?.();
+          setAnswered(!answered);
+        }}
+      >
+        <MessageCircleReply size={18} aria-hidden="true" />
+        {reply.button}
+      </button>
+      <div id={id} aria-live="polite">
+        {answered && (
+          <div className="replyText">
+            <strong>{reply.answer}</strong>
+            <p>{reply.aside}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function Star({ size = 22 }: { size?: number }) {
   return (
     <svg

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useSpring } from "framer-motion";
 import { RotateCcw, ArrowRight, SkipForward } from "lucide-react";
 import type { SceneProps } from "@/lib/model";
@@ -33,7 +33,8 @@ export default function Journey({
   go,
   reduced,
   returnLetters,
-}: SceneProps & { returnLetters?: () => void }) {
+  install,
+}: SceneProps & { returnLetters?: () => void; install?: ReactNode }) {
   const [stage, setStage] = useState<"idle" | "fly" | "land">("idle");
   const [position, explore] = useState(1);
   const launcher = useRef<HTMLButtonElement>(null);
@@ -114,41 +115,41 @@ export default function Journey({
       <div className="opening">
         <p className="kicker">
           <i />
-          Une lettre d’anniversaire
+          Une lettre de {gift.from}
         </p>
         {initial ? (
           <>
             <h1>
-              De {gift.from}
-              <br />à toi, <em>{gift.name}.</em>
+              Ya {gift.name},
+              <br /><em>t’es prête ?</em>
             </h1>
             <p className="lede">
-              Il y a des souvenirs qui traversent
-              <br className="wide" /> la Méditerranée sans prendre de billet.
+              Je voulais juste t’envoyer un petit message.
+              <br className="wide" /> Et puis j’ai ouvert mon éditeur de code…
             </p>
           </>
         ) : stage === "fly" ? (
           <div key="flight">
             <h1>
-              D’une rive
+              Vol direct
               <br />
-              <em>à l’autre.</em>
+              <em>pour la {gift.to}.</em>
             </h1>
             <p className="lede">
-              Dans cet avion en papier, j’ai glissé
-              <br className="wide" /> un peu de chez nous.
+              Tout est dans la lettre. Même le gâteau.
+              <br className="wide" /> Me demande pas comment.
             </p>
           </div>
         ) : (
           <div key="arrival">
             <h1>
-              Pour toi,
+              Livraison
               <br />
-              <em>{gift.name}.</em>
+              <em>pour {gift.name} !</em>
             </h1>
             <p className="lede">
-              La lettre a traversé la mer.
-              <br className="wide" /> À toi de la déplier.
+              La lettre est arrivée en un seul morceau.
+              <br className="wide" /> Pour le gâteau, on verra.
             </p>
           </div>
         )}
@@ -194,6 +195,7 @@ export default function Journey({
             </button>
           )}
         </div>
+        {initial && install}
         {returnLetters && initial && (
           <button className="link shortcut" onClick={returnLetters}>
             Retrouver mes lettres

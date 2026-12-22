@@ -25,6 +25,9 @@ Thumbs.db
 *.avif
 *.webp
 *.png
+!/public/icons/lettre-180.png
+!/public/icons/lettre-192.png
+!/public/icons/lettre-512.png
 *.m4a
 *.mp3
 *.mpeg

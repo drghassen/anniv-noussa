@@ -141,6 +141,8 @@ export default function GestureGuide() {
       const dialog = document.querySelector("dialog[open]");
       const scope = dialog || document.querySelector("main");
       if (!(scope instanceof HTMLElement) || held || document.hidden) return;
+      // Safari's share sheet lives outside the page. Never point at a fake control.
+      if (dialog?.matches(".phoneGuide")) return;
       const host = dialog instanceof HTMLElement ? dialog : document.body;
       if (scope !== lastScope) {
         shown.clear();

@@ -1,10 +1,14 @@
 import type defaults from "../../gift.example.json";
-export type Gift = typeof defaults & {
+export type Reply = { button: string; answer: string; aside: string };
+type PocketLetter = (typeof defaults.capsule)[number] & { reply?: Reply };
+export type Gift = Omit<typeof defaults, "capsule"> & {
+  capsule: PocketLetter[];
   retryHint?: string;
   albumReply?: string;
   secretWish?: string;
+  secretWishTitle?: string;
   capsuleIntro?: string;
-  lastReply?: { button: string; answer: string; aside: string };
+  lastReply?: Reply;
 };
 export type Memory = {
   id: string;

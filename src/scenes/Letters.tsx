@@ -1,10 +1,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import {
-  Cpu, MailOpen, ArrowLeft, BookOpen, RotateCcw, MessageCircleReply,
+  Cpu, MailOpen, ArrowLeft, BookOpen, RotateCcw,
 } from "lucide-react";
 import { Engraving, PaperDecor } from "@/components/Manuscript";
-import { Action, Signature, Star } from "@/components/Shared";
+import { Action, Conversation, LetterLine, Signature, Star } from "@/components/Shared";
 import StarName from "@/components/StarName";
 import Voice from "@/components/Voice";
 import type { Memory, SceneProps } from "@/lib/model";
@@ -21,17 +21,7 @@ export function Letter({ gift, go, chapter }: { chapter: 0 | 1 } & SceneProps) {
       </div>
       <div className="prose">
         {gift.letters[chapter].map((text, i) => (
-          <p key={i}>
-            {text.includes(gift.motto) && gift.motto ? (
-              <>
-                {text.slice(0, text.indexOf(gift.motto))}
-                <em>{gift.motto}</em>
-                {text.slice(text.indexOf(gift.motto) + gift.motto.length)}
-              </>
-            ) : (
-              text
-            )}
-          </p>
+          <LetterLine key={i} text={text} motto={gift.motto} />
         ))}
       </div>
       <Signature gift={gift} />
@@ -64,7 +54,6 @@ export function Finale({
   const [cycle, next] = useState(0);
   const replay = () => next((i) => i + 1);
   const [broken, hide] = useState(false);
-  const [answered, setAnswered] = useState(false);
   const reply = gift.lastReply;
   return (
     <section className="return">
@@ -81,30 +70,7 @@ export function Finale({
         {gift.closing.map((s, i) => (
           <p key={i}>{s}</p>
         ))}
-        {reply && (
-          <div className="lastReply">
-            <button
-              type="button"
-              aria-controls="birthday-answer"
-              aria-expanded={answered}
-              onClick={() => {
-                if (!answered && !reduced) replay();
-                setAnswered(!answered);
-              }}
-            >
-              <MessageCircleReply size={18} aria-hidden="true" />
-              {reply.button}
-            </button>
-            <div id="birthday-answer" aria-live="polite">
-              {answered && (
-                <div className="replyText">
-                  <strong>{reply.answer}</strong>
-                  <p>{reply.aside}</p>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
+        {reply && <Conversation reply={reply} onReveal={reduced ? undefined : replay} />}
         <p className="greeting">{gift.greeting}</p>
         <Signature gift={gift} />
         {gift.voice && (

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+ <defs>
+  <radialGradient id="sky" cx=".5" cy=".75" r=".78"><stop stop-color="#366585"/><stop offset=".62" stop-color="#143565"/><stop offset="1" stop-color="#071431"/></radialGradient>
+  <linearGradient id="paper" x2=".12" y2="1"><stop stop-color="#fffcef"/><stop offset="1" stop-color="#f0bb65"/></linearGradient>
+  <linearGradient id="flap" x2="0" y2="1"><stop stop-color="#fffdf0"/><stop offset="1" stop-color="#ffde9a"/></linearGradient>
+  <linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#fff6c0"/><stop offset=".5" stop-color="#f6c666"/><stop offset="1" stop-color="#b46422"/></linearGradient>
+  <path id="spark" d="M0-50Q4-4 43 0Q4 4 0 50Q-4 4-43 0Q-4-4 0-50"/>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h512v512H0z"/>
+ <circle cx="256" cy="260" r="208" fill="none" stroke="#ffda8638" stroke-width="3" stroke-dasharray="2 13"/>
+ <g fill="#ffdb87">
+  <use href="#spark" x="256" y="96"/>
+  <use href="#spark" transform="translate(140 120) scale(.49)"/>
+  <use href="#spark" transform="translate(363 115) scale(.35)"/>
+  <use href="#spark" transform="translate(395 405) scale(.45)"/>
+  <use href="#spark" transform="translate(115 412) scale(.30)"/>
+  <circle cx="294" cy="59" r="4"/><circle cx="333" cy="142" r="5"/><circle cx="210" cy="124" r="5"/>
+  <circle cx="70" cy="164" r="4"/><circle cx="444" cy="127" r="5"/><circle cx="224" cy="431" r="5"/>
+ </g>
+ <g transform="rotate(-6 256 270)">
+  <rect x="75" y="181" width="362" height="221" rx="22" fill="#04132e" opacity=".45"/>
+  <rect x="76" y="164" width="360" height="222" rx="20" fill="url(#paper)" stroke="#ffebac" stroke-width="6"/>
+  <path d="M80 375 225 260Q256 234 288 260L432 375Q427 387 407 387H101Q87 387 80 375" fill="url(#flap)" stroke="#d99c51" stroke-width="4"/>
+  <path d="M79 177Q82 163 100 163H412Q430 163 433 177L279 297Q256 312 233 297Z" fill="url(#flap)" stroke="#d89a45" stroke-width="5"/>
+  <circle cx="256" cy="287" r="52" fill="url(#gold)"/>
+  <circle cx="256" cy="287" r="42" fill="#0e3154"/>
+  <use href="#spark" transform="translate(256 287) scale(.72)" fill="url(#paper)"/>
+ </g>
+</svg>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Modal, Signature, Star } from "@/components/Shared";
+import { Conversation, LetterLine, Modal, Signature, Star } from "@/components/Shared";
 import { Laurel, PaperDecor } from "@/components/Manuscript";
 import type { Gift } from "@/lib/model";
 
@@ -75,9 +75,10 @@ export default function Capsule({
               <div className="prose">
                 <p>{letter.salute}</p>
                 {letter.lines.map((s, i) => (
-                  <p key={i}>{s}</p>
+                  <LetterLine key={i} text={s} />
                 ))}
               </div>
+              {letter.reply && <Conversation reply={letter.reply} />}
               <Signature gift={gift} />
             </article>
             <button className="link" onClick={back}>

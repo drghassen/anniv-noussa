@@ -56,10 +56,19 @@ test("Le raccourci des lettres ne remplace pas la saisie du code", async ({
     ),
   };
   await expect(envelopes).toHaveCount(gift.capsule.length);
-  for (const envelope of await envelopes.all()) {
+  for (const [index, envelope] of (await envelopes.all()).entries()) {
     await envelope.click();
     await expect(page.locator(".personalNote h2")).toBeFocused();
     await expect(page.locator(".personalNote .prose")).not.toBeEmpty();
+    const reply = gift.capsule[index].reply;
+    if (reply) {
+      const note = page.locator(".personalNote");
+      const button = note.getByRole("button", { name: reply.button });
+      await expect(button).toHaveAttribute("aria-expanded", "false");
+      await button.tap();
+      await expect(note.locator(".replyText strong")).toHaveText(reply.answer);
+      await expect(note.locator(".replyText p")).toHaveText(reply.aside);
+    }
     await page.locator(".personalNote .back").click();
     await expect(envelope).toBeFocused();
   }

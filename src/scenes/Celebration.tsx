@@ -169,7 +169,7 @@ export function Wishes({
   const sky = [...points, [61, 70]];
   const current =
     pick === special
-      ? ["Et entre nous…", gift.secretWish || gift.motto]
+      ? [gift.secretWishTitle || "L’étoile surprise", gift.secretWish || gift.motto]
       : wishes[pick];
   function choose(i: number) {
     setPick(i);

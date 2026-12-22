@@ -37,6 +37,13 @@ Après une courte pause, une petite main indique où toucher, glisser ou tracer.
 
 Les vidéos démarrent sans son dès leur arrivée au centre de l’album. On peut les mettre en pause, les agrandir et, si elles ont une piste audio, activer le son. Le diaporama attend la fin d’une vidéo avant de passer au souvenir suivant. Si le navigateur bloque la lecture automatique, toucher le bouton de lecture sur la vidéo.
 
+### Sur iPhone
+
+Une fenêtre explique l’ajout à l’écran d’accueil lors de la première visite sur iPhone. « Installer sur mon iPhone » permet de la rouvrir. Depuis une messagerie, copier le lien pour l’ouvrir dans Safari. En développement, [simuler le guide sur ordinateur](http://127.0.0.1:3210/?iphone=1).
+
+1. Ouvrir le site en HTTPS sur l’iPhone. Dans Safari, choisir « Partager » puis « Sur l’écran d’accueil ». Si l’option « Ouvrir comme app web » apparaît, l’activer et toucher « Ajouter ».
+2. Toucher l’icône « Mon cadeau » pour ouvrir l’app web. Une connexion Internet est nécessaire pour accéder au cadeau, saisir le code et consulter les souvenirs.
+
 ### Les surprises
 
 - Dans la galaxie, déplacer une carte pour changer sa place ou l’ouvrir pour découvrir le mot au dos. Le curseur parcourt toute la collection. Les dates s’affichent si elles sont renseignées. L’ordre suit le manifeste.

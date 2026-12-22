@@ -101,7 +101,8 @@ test("Parcours complet, corrections rapides, lecture, surprise et replay", async
   await page.locator(".celestial").first().tap();
   await page.locator(".celestial").nth(1).tap();
   await page.locator(".hiddenStar").click();
-  await expect(page.locator(".message h2")).toContainText("entre nous");
+  const gift: Gift = JSON.parse(readFileSync("private/gift.json", "utf8").replace(/^\uFEFF/, ""));
+  await expect(page.locator(".message h2")).toHaveText(gift.secretWishTitle || "L’étoile surprise");
   await page.locator(".wishing .action").tap();
   for (const chapter of ["amitie", "distance", "amitie", "distance"]) {
     await expect(page.locator("[data-scene=" + chapter + "]")).toBeVisible();

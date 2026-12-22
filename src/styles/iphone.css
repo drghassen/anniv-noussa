@@ -1,0 +1,132 @@
+.installGuide {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  min-height: 44px;
+  color: var(--ivory);
+  font-size: .84rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #f3c97880;
+}
+.installGuide svg { color: var(--gold); }
+dialog.phoneGuide {
+  width: min(388px, 93vw);
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 26px);
+  border: 1px solid #f7d69473;
+  border-radius: 27px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, #366e9788, transparent 49%),
+    linear-gradient(165deg, #0c2147, #06142f 80%);
+  box-shadow: inset 0 0 0 4px #06163854, var(--lift);
+  scrollbar-width: thin;
+}
+.phoneGuide[open] { animation: bloom .42s var(--ease); }
+.phoneGuide::backdrop {
+  background: #010c27b8;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+.phoneGuide .inside { padding: 28px clamp(17px, 6vw, 27px) 19px; }
+.phoneGuide .close { top: 10px; right: 10px; border-color: transparent; }
+.phoneGuide .close svg { width: 21px; }
+.phoneGuide .close:focus-visible { outline: 1px solid #ffe3a888; outline-offset: -5px; }
+.phoneGuide .close:focus-visible svg { color: var(--gold); }
+.appEmblem {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 16px;
+}
+.appEmblem img {
+  width: 100%;
+  height: 100%;
+  border-radius: 23%;
+  outline: 1px solid #ffd78873;
+  box-shadow: 0 6px 16px #020d2799, 0 0 36px #ffcf7436;
+}
+.appEmblem svg {
+  position: absolute;
+  color: #fee1a3;
+  filter: drop-shadow(0 0 5px #ffd07b);
+  animation: gildedStar 3.4s ease-in-out infinite alternate;
+}
+.appEmblem svg:first-child { left: -37px; top: 50%; }
+.appEmblem svg:nth-child(2) { left: -57px; top: 26%; animation-delay: -2s; }
+.appEmblem svg:nth-last-child(2) { right: -37px; top: 22%; animation-delay: -1.4s; }
+.appEmblem svg:last-child { right: -52px; bottom: 25%; }
+@keyframes gildedStar {
+  from { opacity: .5; transform: scale(.74); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+.phoneGuide h2 {
+  margin: 0 auto 15px;
+  font: 560 clamp(1.94rem, 8.7vw, 2.38rem)/1.03 var(--serif);
+  letter-spacing: -.027em;
+  text-wrap: balance;
+}
+.phoneGuide h2 em { display: block; color: var(--gold); }
+.phoneSteps {
+  padding: 0;
+  margin: 4px 0 15px;
+  text-align: left;
+  list-style: none;
+  font: 500 .915rem/1.52 var(--sans);
+  color: #e5ecfa;
+}
+.phoneSteps li {
+  display: grid;
+  grid-template-columns: 31px 1fr;
+  align-items: center;
+  column-gap: 12px;
+  padding-block: 13px;
+}
+.phoneSteps li + li { border-top: 1px solid #c1d9ff26; }
+.phoneSteps li > svg {
+  color: var(--gold);
+  justify-self: center;
+  stroke-width: 1.65;
+}
+.phoneSteps strong { font-weight: 760; color: var(--ivory); }
+.phoneGuide .action { width: 100%; min-height: 48px; padding: 12px 14px; }
+.phoneGuide p {
+  font: 500 .82rem/1.5 var(--sans);
+  color: #c7d7ef;
+  text-wrap: pretty;
+}
+.phoneGuide .phoneNote {
+  margin-top: 14px;
+  font-size: .77rem;
+  text-wrap: balance;
+}
+.phoneGuide .copyURL {
+  width: 100%;
+  font-size: 16px;
+  padding: 8px;
+  margin-top: 6px;
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.phoneGuide .copyAction { margin-top: 18px; }
+.phoneGuide .link { margin-top: 7px; }
+.phoneGuide .safariHelp { margin: 15px auto; font-size: .92rem; }
+@media (max-height: 675px), (max-width: 355px) {
+  .phoneGuide .inside { padding: 17px 16px 14px; }
+  .appEmblem { width: 56px; height: 56px; margin-bottom: 10px; }
+  .phoneGuide h2 { font-size: 1.86rem; margin-bottom: 10px; }
+  .phoneSteps { font-size: .84rem; margin-bottom: 8px; }
+  .phoneSteps li { padding-block: 9px; column-gap: 9px; }
+  .phoneGuide .phoneNote { margin-top: 10px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  dialog.phoneGuide { width: min(570px, 91vw); border-radius: 20px; }
+  .phoneGuide .appEmblem { display: none; }
+  .phoneGuide h2 { max-width: 84%; font-size: 1.58rem; }
+  .phoneGuide h2 em { display: inline; }
+  .phoneGuide .phoneSteps li { padding-block: 7px; }
+  .phoneGuide .close { top: 2px; right: 5px; }
+}

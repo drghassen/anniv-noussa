@@ -140,6 +140,8 @@ export default function Music({ src, scene }: { src: string; scene: Scene }) {
       }
     }
     function unlock(event: Event) {
+      if (event.target instanceof Element && event.target.closest(".phoneGuide, .installGuide")) return;
+      if (!src && typeof AudioContext === "undefined") return;
       if (button.current?.contains(event.target as Node)) return;
       if (event instanceof KeyboardEvent &&
           (event.repeat || event.altKey || event.ctrlKey || event.metaKey)) return;
@@ -155,7 +157,7 @@ export default function Music({ src, scene }: { src: string; scene: Scene }) {
       window.addEventListener("keydown", unlock, options);
       // A blocked AudioContext can stay suspended without rejecting resume().
       queueMicrotask(() => {
-        if (!gestures.signal.aborted && !attempt) void begin();
+        if (!gestures.signal.aborted && !attempt && !/iPhone|iPod/i.test(navigator.userAgent)) void begin();
       });
     }
     return () => {
